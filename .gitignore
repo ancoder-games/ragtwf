@@ -30,3 +30,6 @@ Thumbs.db
 *.blend3
 *.blend4
 *.blend5
+
+# Assets are from paid asset packs
+assets/
