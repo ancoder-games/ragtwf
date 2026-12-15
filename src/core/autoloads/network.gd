@@ -2,28 +2,35 @@ extends Node
 
 const PORT: int = 54321
 
-## Emitted whenever a disruption in connection to server occurs. Even if connection a has already been established.
-signal client_connection_failed
-
 var peer: WebSocketMultiplayerPeer
 
 func _ready() -> void:
-	multiplayer.connection_failed.connect(client_connection_failed.emit)
-	multiplayer.server_disconnected.connect(client_connection_failed.emit)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
 
 func start_server() -> Error:
 	peer = WebSocketMultiplayerPeer.new()
 	var err: Error = peer.create_server(PORT)
+	Log.info("[Network] Server start %s!" % error_string(err))
 	if err != OK:
 		return err
 
+	if OS.is_debug_build(): push_warning("This session is a [SERVER]")
 	return OK
 
 func start_client(server_url: String) -> Error:
 	peer = WebSocketMultiplayerPeer.new()
 	var err: Error = peer.create_client(server_url)
+	Log.info("[Network] Client start %s!" % error_string(err))
 	if err != OK:
-		client_connection_failed.emit()
+		multiplayer.connection_failed.emit()
 		return err
 
+	if OS.is_debug_build(): push_warning("This session is a [CLIENT]")
 	return OK
+
+func _on_connection_failed() -> void:
+	Log.info("[Network] Client connection failed!")
+
+func _on_server_disconnected() -> void:
+	Log.info("[Network] Client disconnected from server!")
