@@ -56,4 +56,4 @@ func _on_arena_entered(body: Node) -> void:
 	if body is Player:
 		var player: Player = body
 		if player.is_multiplayer_authority():
-			print("entered")
+			pass

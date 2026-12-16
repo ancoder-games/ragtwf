@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cem07vlayo1jy" path="res://src/core/main/main.gd" id="1_6t2ow"]
 [ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="2_eijcj"]
+[ext_resource type="PackedScene" uid="uid://btnagtqfxkl1w" path="res://src/gameplay/objects/sign.tscn" id="3_hnitr"]
 [ext_resource type="PackedScene" uid="uid://d1xyj26hyrbgb" path="res://src/ui/character_create.tscn" id="4_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://b22kp5y3qj6en" path="res://src/ui/connecting.tscn" id="5_ijhwt"]
 [ext_resource type="PackedScene" uid="uid://devjdqg10dcat" path="res://src/ui/hud.tscn" id="6_ahfbv"]
@@ -10356,6 +10357,15 @@ size = Vector2(442, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwd4t"]
 size = Vector2(450, 252)
 
+[sub_resource type="Environment" id="Environment_ijhwt"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.05
+adjustment_enabled = true
+adjustment_brightness = 1.1
+adjustment_contrast = 0.9
+adjustment_saturation = 1.1
+
 [node name="Main" type="Node2D" unique_id=1536092966]
 script = ExtResource("1_6t2ow")
 
@@ -10380,6 +10390,9 @@ tile_set = SubResource("TileSet_6t2ow")
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD3/wsAAABBAAUAAAD3/wwAAABBAAUAAAD3/w0AAABBAAUAAAAIAAsAAABFAAUAAAAIAAwAAABFAAUAAAAIAA0AAABFAAUAAAD3/w4AAABBAAUAAAD3/w8AAABBAAUAAAAIAA4AAABFAAUAAAAIAA8AAABFAAUAAAD3/woAAAA7AAQAAAAIAAoAAAA/AAQAAAD4/xEAAABDAAYAAAD5/xEAAABDAAYAAAD6/xEAAABDAAYAAAD7/xEAAABDAAYAAAD8/xEAAABDAAYAAAD9/xEAAABDAAYAAAD+/xEAAABDAAYAAAD//xEAAABDAAYAAAAAABEAAABDAAYAAAABABEAAABDAAYAAAACABEAAABDAAYAAAADABEAAABDAAYAAAAEABEAAABDAAYAAAAFABEAAABDAAYAAAAGABEAAABDAAYAAAAHABEAAABDAAYAAAAIABEAAABEAAYAAAD3/xEAAABCAAYAAAD3/xAAAABCAAUAAAAIABAAAABFAAUAAAAKAAsAAABJACoAAAAKAAwAAABJACsAAAAKAA0AAABJACwAAAAKAA4AAABJAC0AAAAKAA8AAABJAC4AAAALAAsAAABKACoAAAALAAwAAABKACsAAAALAA0AAABKACwAAAALAA4AAABKAC0AAAALAA8AAABKAC4AAAAMAAsAAABLACoAAAAMAAwAAABLACsAAAAMAA0AAABLACwAAAAMAA4AAABLAC0AAAAMAA8AAABLAC4AAADz/w0AAABJACoAAADz/w4AAABJACsAAADz/w8AAABJACwAAADz/xAAAABJAC0AAADz/xEAAABJAC4AAAD0/w0AAABKACoAAAD0/w4AAABKACsAAAD0/w8AAABKACwAAAD0/xAAAABKAC0AAAD0/xEAAABKAC4AAAD1/w0AAABLACoAAAD1/w4AAABLACsAAAD1/w8AAABLACwAAAD1/xAAAABLAC0AAAD1/xEAAABLAC4AAAA=")
 tile_set = SubResource("TileSet_yfg2f")
+
+[node name="Sign" parent="Map" unique_id=1904461567 instance=ExtResource("3_hnitr")]
+position = Vector2(-26, 149)
 
 [node name="Collisions" type="StaticBody2D" parent="Map" unique_id=367114702]
 
@@ -10449,3 +10462,6 @@ visible = false
 [node name="ConnectionFailed" parent="UI" unique_id=1964414063 instance=ExtResource("6_ijhwt")]
 unique_name_in_owner = true
 visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1277804575]
+environment = SubResource("Environment_ijhwt")

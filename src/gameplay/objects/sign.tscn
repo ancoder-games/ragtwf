@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://btnagtqfxkl1w"]
+
+[ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="1_arnu3"]
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="2_6wdry"]
+[ext_resource type="Script" uid="uid://dfcx6vd7seaxn" path="res://src/gameplay/objects/readable.gd" id="3_f33wx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhps3"]
+size = Vector2(14, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijhwt"]
+atlas = ExtResource("1_arnu3")
+region = Rect2(1248, 135, 16, 18)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f33wx"]
+font = ExtResource("2_6wdry")
+font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(1, 0)
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(0, 1)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(-1, 1)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-1, -1)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(0, -1)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wdry"]
+
+[node name="Sign" type="StaticBody2D" unique_id=402249211]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=571458669]
+position = Vector2(0, 12.5)
+shape = SubResource("RectangleShape2D_bhps3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1904461567]
+position = Vector2(0, 8)
+texture = SubResource("AtlasTexture_ijhwt")
+
+[node name="Text" type="Label" parent="." unique_id=494179427]
+offset_left = -36.0
+offset_top = -10.0
+offset_right = 112.0
+offset_bottom = 13.0
+scale = Vector2(0.5, 0.5)
+text = "DANGER!!!"
+label_settings = SubResource("LabelSettings_f33wx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Readable" type="Area2D" parent="." unique_id=1642281690 node_paths=PackedStringArray("text")]
+script = ExtResource("3_f33wx")
+text = NodePath("../Text")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Readable" unique_id=1517348414]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_6wdry")

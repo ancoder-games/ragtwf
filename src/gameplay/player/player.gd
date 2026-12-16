@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+## "Just use a state machine!"
+
 const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
 @export var speed: float = 75.0
@@ -8,13 +10,19 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 	set(value):
 		username = value
 		if is_node_ready(): username_label.text = username
+@export var dead: bool = false:
+	set(value): dead = value; _on_dead_state_change()
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 @onready var hand_anim: AnimatedSprite2D = %HandAnimations
 @onready var camera: Camera2D = %Camera2D
 @onready var username_label: Label = %Username
 @onready var transform_sync: TransformSynchronizer = %TransformSynchronizer
+@onready var revive_label: Label = %ReviveLabel
+@onready var revive_area: Area2D = %ReviveArea
 
+var health: int = 100:
+	set(value): health = clampi(value, 0, 100); _on_health_change()
 
 ## Static constructor for player scene
 static func create(id: int) -> Player:
@@ -32,6 +40,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority(): return
+	if dead: return
 
 	var input_dir: Vector2 = Input.get_vector("left", "right", "up", "down")
 	velocity = speed * input_dir
@@ -40,29 +49,75 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("attack"):
 		_attack.rpc()
-	
+
+	if Input.is_action_just_pressed("revive"):
+		_revive_others()
+
 	move_and_slide()
+
+func _on_health_change() -> void:
+	if health <= 0:
+		_died.rpc()
+	else:
+		_hurt.rpc()
+
+func _on_dead_state_change() -> void:
+	if not is_node_ready(): return
+	revive_label.visible = dead
 
 func _apply_anims(input_dir: Vector2) -> void:
 	if input_dir.x != 0:
 		set_flip(signf(input_dir.x) == -1)
 
 	if input_dir != Vector2.ZERO:
-		play_animation.rpc("run")
+		_play_animation.rpc("run")
 	else:
-		play_animation.rpc("idle")
+		_play_animation.rpc("idle")
 
 func set_flip(flip: bool) -> void:
 	anim.flip_h = flip
 	hand_anim.flip_h = flip
 
+func _revive_others() -> void:
+	for body: Node in revive_area.get_overlapping_bodies():
+		if body is Player:
+			var player: Player = body
+			if player != self and player.dead:
+				player._revive.rpc()
+
+@rpc("authority", "call_local", "reliable")
+func _died() -> void:
+	anim.play("death")
+	hand_anim.play("death")
+	
+	if is_multiplayer_authority():
+		dead = true
+
+@rpc("authority", "call_local", "reliable")
+func _sit() -> void:
+	anim.play("sit")
+	hand_anim.play("sit")
+
+@rpc("authority", "call_local", "reliable")
+func _hurt() -> void:
+	anim.play("damage")
+	hand_anim.play("damage")
+
 @rpc("authority", "call_local", "reliable")
 func _attack() -> void:
 	hand_anim.play("attack")
 
+@rpc("any_peer", "call_remote", "reliable")
+func _revive() -> void:
+	if not is_multiplayer_authority(): return
+	
+	health = 100
+	dead = false
+
 @rpc("authority", "call_local", "reliable")
-func play_animation(anim_name: StringName) -> void:
-	anim.play(anim_name)
+func _play_animation(anim_name: StringName) -> void:
+	if anim.animation in ["run", "idle"] or not anim.is_playing():
+		anim.play(anim_name)
 	
 	if hand_anim.sprite_frames.has_animation(anim_name) and (hand_anim.animation in ["run", "idle"] or not hand_anim.is_playing()):
 		hand_anim.play(anim_name)
