@@ -35,12 +35,16 @@ window/size/viewport_width=288
 window/size/viewport_height=162
 window/size/window_width_override=1152
 window/size/window_height_override=648
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/log/plugin.cfg")
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
 
 [input]
 

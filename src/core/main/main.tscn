@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cem07vlayo1jy" path="res://src/core/main/main.gd" id="1_6t2ow"]
 [ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="2_eijcj"]
-[ext_resource type="PackedScene" uid="uid://c8dcd0qqmulc2" path="res://src/gameplay/player/player.tscn" id="3_tif62"]
 [ext_resource type="PackedScene" uid="uid://d1xyj26hyrbgb" path="res://src/ui/character_create.tscn" id="4_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://b22kp5y3qj6en" path="res://src/ui/connecting.tscn" id="5_ijhwt"]
+[ext_resource type="PackedScene" uid="uid://4y2jrwf0vx3g" path="res://src/ui/connnection_failed.tscn" id="6_ijhwt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eijcj"]
 texture = ExtResource("2_eijcj")
@@ -10358,11 +10358,17 @@ script = ExtResource("1_6t2ow")
 [node name="Map" type="Node2D" parent="." unique_id=491890412]
 y_sort_enabled = true
 
-[node name="Players" type="Node2D" parent="Map" unique_id=381802212]
-y_sort_enabled = true
+[node name="PlayerSpawnPoint" type="Marker2D" parent="Map" unique_id=1663544643]
+unique_name_in_owner = true
+position = Vector2(0, 222)
 
-[node name="Player" parent="Map/Players" unique_id=1126856804 instance=ExtResource("3_tif62")]
-position = Vector2(0, 244)
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="Map" unique_id=879067454]
+_spawnable_scenes = PackedStringArray("uid://c8dcd0qqmulc2")
+spawn_path = NodePath("../Players")
+
+[node name="Players" type="Node2D" parent="Map" unique_id=381802212]
+unique_name_in_owner = true
+y_sort_enabled = true
 
 [node name="Ground" type="TileMapLayer" parent="Map" unique_id=1092634869]
 z_index = -1
@@ -10423,5 +10429,9 @@ unique_name_in_owner = true
 visible = false
 
 [node name="Connecting" parent="UI" unique_id=932608119 instance=ExtResource("5_ijhwt")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ConnectionFailed" parent="UI" unique_id=1964414063 instance=ExtResource("6_ijhwt")]
 unique_name_in_owner = true
 visible = false

@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://ch0hq5f0y3hng" path="res://assets/textures/character_animations/Watering can 2 64x32.png" id="3_kjyqo"]
 [ext_resource type="Texture2D" uid="uid://baisiug4xrnad" path="res://assets/textures/character_animations/Hurt 64x32.png" id="4_kjyqo"]
 [ext_resource type="Texture2D" uid="uid://dsdemmirdwq6l" path="res://assets/textures/character_animations/Run 64x32.png" id="4_sjr3t"]
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="8_uia4o"]
+[ext_resource type="Script" uid="uid://epkpdxe0ev2k" path="res://src/core/networking/transform_synchronizer.gd" id="9_rdc6l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nor3r"]
 atlas = ExtResource("1_kh5p4")
@@ -82,19 +84,19 @@ region = Rect2(168, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xdbtd"]
 atlas = ExtResource("1_kh5p4")
-region = Rect2(0, 24, 24, 24)
+region = Rect2(0, 25, 24, 23)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nem4e"]
 atlas = ExtResource("1_kh5p4")
-region = Rect2(24, 24, 24, 24)
+region = Rect2(24, 25, 24, 23)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hmrcn"]
 atlas = ExtResource("1_kh5p4")
-region = Rect2(48, 24, 24, 24)
+region = Rect2(48, 25, 24, 23)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_en18r"]
 atlas = ExtResource("1_kh5p4")
-region = Rect2(72, 24, 24, 24)
+region = Rect2(72, 25, 24, 23)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xdbtd"]
 animations = [{
@@ -495,18 +497,33 @@ animations = [{
 size = Vector2(10, 3)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_64h4j"]
-properties/0/path = NodePath("AnimatedSprite2D:animation")
+properties/0/path = NodePath("AnimatedSprite2D:flip_h")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-properties/1/path = NodePath("AnimatedSprite2D:flip_h")
+properties/1/path = NodePath("HandAnimations:flip_h")
 properties/1/spawn = true
-properties/1/replication_mode = 1
-properties/2/path = NodePath("HandAnimations:animation")
-properties/2/spawn = true
-properties/2/replication_mode = 1
-properties/3/path = NodePath("HandAnimations:flip_h")
-properties/3/spawn = true
-properties/3/replication_mode = 1
+properties/1/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kjyqo"]
+properties/0/path = NodePath(".:username")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_kjyqo"]
+font = ExtResource("8_uia4o")
+font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(1, 0)
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(0, 1)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(-1, 1)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-1, -1)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(0, -1)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1126856804]
 y_sort_enabled = true
@@ -517,31 +534,59 @@ script = ExtResource("1_64h4j")
 unique_name_in_owner = true
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_xdbtd")
-animation = &"damage"
+animation = &"run"
 autoplay = "idle"
+frame_progress = 0.13797861
 
 [node name="HandAnimations" type="AnimatedSprite2D" parent="." unique_id=171343510]
 unique_name_in_owner = true
 z_index = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_64h4j")
-animation = &"attack"
+animation = &"run"
 autoplay = "idle"
-frame = 7
-frame_progress = 1.0
+frame_progress = 0.47080973
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1005791863]
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_kh5p4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2075537860]
+unique_name_in_owner = true
+position = Vector2(0, -8)
 limit_left = -240
 limit_top = -144
 limit_right = 240
 limit_bottom = 286
 limit_smoothed = true
-position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
 [node name="AnimationSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=862897607]
 replication_config = SubResource("SceneReplicationConfig_64h4j")
+
+[node name="DataSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1947539461]
+replication_config = SubResource("SceneReplicationConfig_kjyqo")
+
+[node name="Username" type="Label" parent="." unique_id=244596128]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -2.0
+offset_right = 109.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+text = "username"
+label_settings = SubResource("LabelSettings_kjyqo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransformSynchronizer" type="Node" parent="." unique_id=854947301]
+unique_name_in_owner = true
+script = ExtResource("9_rdc6l")
+metadata/_custom_type_script = "uid://epkpdxe0ev2k"

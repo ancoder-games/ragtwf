@@ -15,6 +15,8 @@ func start_server() -> Error:
 	if err != OK:
 		return err
 
+	multiplayer.multiplayer_peer = peer
+	
 	if OS.is_debug_build(): push_warning("This session is a [SERVER]")
 	return OK
 
@@ -25,6 +27,8 @@ func start_client(server_url: String) -> Error:
 	if err != OK:
 		multiplayer.connection_failed.emit()
 		return err
+
+	multiplayer.multiplayer_peer = peer
 
 	if OS.is_debug_build(): push_warning("This session is a [CLIENT]")
 	return OK

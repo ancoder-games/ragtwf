@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://4y2jrwf0vx3g"]
+
+[ext_resource type="Theme" uid="uid://fvkxonfc3xaa" path="res://assets/themes/ui.tres" id="1_dkmi2"]
+[ext_resource type="Script" uid="uid://fqqtue1kbeax" path="res://src/ui/connnection_failed.gd" id="2_03ysq"]
+
+[node name="ConnnectionFailed" type="Control" unique_id=1964414063]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_dkmi2")
+script = ExtResource("2_03ysq")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1060931593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background" unique_id=1264458098]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Background/VBoxContainer" unique_id=404277041]
+layout_mode = 2
+text = "Connection Failed!
+Check your internet connection
+and try again!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reconnect" type="Button" parent="Background/VBoxContainer" unique_id=1365863277]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Reconnect"

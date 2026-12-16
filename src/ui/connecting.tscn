@@ -34,3 +34,4 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Connecting to server..."
+vertical_alignment = 1
