@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://devjdqg10dcat"]
+
+[ext_resource type="Theme" uid="uid://fvkxonfc3xaa" path="res://assets/themes/ui.tres" id="1_4rn03"]
+[ext_resource type="Script" uid="uid://c26numu8l70ry" path="res://src/ui/hud.gd" id="1_eqvli"]
+
+[node name="HUD" type="Control" unique_id=1316523344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4rn03")
+script = ExtResource("1_eqvli")
+
+[node name="Panel" type="Panel" parent="." unique_id=1935918928]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0

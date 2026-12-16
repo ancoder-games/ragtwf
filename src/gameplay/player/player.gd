@@ -27,9 +27,6 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if is_multiplayer_authority():
-		global_position = Global.spawn_point.global_position
-		transform_sync.teleport()
-
 		username = Global.username
 		camera.make_current()
 

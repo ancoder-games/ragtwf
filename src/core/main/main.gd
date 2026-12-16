@@ -3,13 +3,13 @@ extends Node
 @onready var character_create: CharacterCreate = %CharacterCreate
 @onready var connecting: Control = %Connecting
 @onready var connection_failed: Control = %ConnectionFailed
-@onready var player_spawn_point: Marker2D = %PlayerSpawnPoint
+@onready var hud: HUD = %HUD
+
+@onready var arena_area: Area2D = %ArenaArea
 
 @onready var players: Node2D = %Players
 
 func _ready() -> void:
-	Global.spawn_point = player_spawn_point
-
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 
@@ -22,6 +22,8 @@ func _ready() -> void:
 		await character_create.prompt_async()
 		connecting.show()
 		Network.start_client(_get_server_url())
+
+	arena_area.body_entered.connect(_on_arena_entered)
 
 func _get_server_url() -> String:
 	const RELEASE_URL: String = "wss://:%d" % Network.PORT
@@ -49,3 +51,9 @@ func _on_peer_disconnected(id: int) -> void:
 	var player: Player = players.get_node_or_null(str(id))
 	if player != null:
 		player.queue_free()
+
+func _on_arena_entered(body: Node) -> void:
+	if body is Player:
+		var player: Player = body
+		if player.is_multiplayer_authority():
+			print("entered")
