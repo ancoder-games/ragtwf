@@ -17,9 +17,13 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var hand_anim: AnimatedSprite2D = %HandAnimations
 @onready var camera: Camera2D = %Camera2D
 @onready var username_label: Label = %Username
+@onready var chat_label: Label = %ChatLabel
+@onready var chat_anim: AnimationPlayer = %ChatAnimation
 @onready var transform_sync: TransformSynchronizer = %TransformSynchronizer
 @onready var revive_label: Label = %ReviveLabel
 @onready var revive_area: Area2D = %ReviveArea
+
+var chat_queue: Array[String] = []
 
 var health: int = 100:
 	set(value): health = clampi(value, 0, 100); _on_health_change()
@@ -35,12 +39,19 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if is_multiplayer_authority():
+		Global.local_player = self
+
 		username = Global.username
 		camera.make_current()
+
+func _exit_tree() -> void:
+	if Global.local_player == self:
+		Global.local_player = null
 
 func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority(): return
 	if dead: return
+	if get_viewport().gui_get_focus_owner(): return # If interacting with UI
 
 	var input_dir: Vector2 = Input.get_vector("left", "right", "up", "down")
 	velocity = speed * input_dir
@@ -67,14 +78,14 @@ func _on_dead_state_change() -> void:
 
 func _apply_anims(input_dir: Vector2) -> void:
 	if input_dir.x != 0:
-		set_flip(signf(input_dir.x) == -1)
+		_set_flip(signf(input_dir.x) == -1)
 
 	if input_dir != Vector2.ZERO:
 		_play_animation.rpc("run")
 	else:
 		_play_animation.rpc("idle")
 
-func set_flip(flip: bool) -> void:
+func _set_flip(flip: bool) -> void:
 	anim.flip_h = flip
 	hand_anim.flip_h = flip
 
@@ -114,6 +125,13 @@ func _revive() -> void:
 	health = 100
 	dead = false
 
+
+@rpc("authority", "call_local", "reliable")
+func _chat(text: String) -> void:
+	chat_label.text = text
+	chat_anim.stop()
+	chat_anim.play("chat")
+
 @rpc("authority", "call_local", "reliable")
 func _play_animation(anim_name: StringName) -> void:
 	if anim.animation in ["run", "idle"] or not anim.is_playing():
@@ -123,3 +141,6 @@ func _play_animation(anim_name: StringName) -> void:
 		hand_anim.play(anim_name)
 	else:
 		hand_anim.play("none")
+
+func send_chat(text: String) -> void:
+	_chat.rpc(text)

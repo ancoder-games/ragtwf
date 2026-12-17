@@ -2,6 +2,16 @@
 
 [ext_resource type="Theme" uid="uid://fvkxonfc3xaa" path="res://assets/themes/ui.tres" id="1_4rn03"]
 [ext_resource type="Script" uid="uid://c26numu8l70ry" path="res://src/ui/hud.gd" id="1_eqvli"]
+[ext_resource type="Texture2D" uid="uid://cqx22trkawobn" path="res://assets/textures/rounded_square.png" id="3_snmo6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rn03"]
+texture = ExtResource("3_snmo6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(0, 0, 64, 64)
+modulate_color = Color(0.47843137, 0.47843137, 0.47843137, 0.47843137)
 
 [node name="HUD" type="Control" unique_id=1316523344]
 layout_mode = 3
@@ -12,3 +22,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_4rn03")
 script = ExtResource("1_eqvli")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=255608612]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_right = 400.0
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ChatBox" type="LineEdit" parent="MarginContainer" unique_id=838223086]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.8745098, 0.8745098, 0.8745098, 0.7921569)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_4rn03")
+placeholder_text = "Enter message..."
+max_length = 30
+context_menu_enabled = false
+emoji_menu_enabled = false
+select_all_on_focus = true
+caret_blink = true
