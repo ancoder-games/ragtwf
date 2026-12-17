@@ -728,10 +728,68 @@ tracks/1/keys = {
 "values": [Vector2(1, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_en18r"]
+resource_name = "chat_begin"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hmrcn"]
+resource_name = "chat_type"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999905),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999905),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nem4e"]
 _data = {
 &"RESET": SubResource("Animation_nem4e"),
-&"chat": SubResource("Animation_xdbtd")
+&"chat": SubResource("Animation_xdbtd"),
+&"chat_begin": SubResource("Animation_en18r"),
+&"chat_end": SubResource("Animation_hmrcn")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xdbtd"]
@@ -740,6 +798,9 @@ size = Vector2(30, 28)
 [node name="Player" type="CharacterBody2D" unique_id=1126856804]
 collision_layer = 2
 script = ExtResource("1_64h4j")
+speed = null
+username = null
+dead = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=356997953]
 unique_name_in_owner = true

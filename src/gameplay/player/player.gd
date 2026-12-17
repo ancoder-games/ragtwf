@@ -24,6 +24,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var revive_area: Area2D = %ReviveArea
 
 var chat_queue: Array[String] = []
+var chat_tween: Tween
 
 var _dead_animation_played: bool = false
 
@@ -142,12 +143,12 @@ func _revive() -> void:
 	health = 100
 	dead = false
 
-
 @rpc("authority", "call_local", "reliable")
 func _chat(text: String) -> void:
-	chat_label.text = text
-	chat_anim.stop()
-	chat_anim.play("chat")
+	# chat_label.text = text
+	# chat_anim.stop()
+	# chat_anim.play("chat")
+	_display_chat(text)
 
 @rpc("authority", "call_local", "reliable")
 func _play_animation(anim_name: StringName) -> void:
@@ -158,6 +159,18 @@ func _play_animation(anim_name: StringName) -> void:
 		hand_anim.play(anim_name)
 	else:
 		hand_anim.play("none")
+
+func _display_chat(text: String) -> void:
+	if chat_tween and chat_tween.is_valid():
+		chat_tween.kill()
+		chat_tween = null
+
+	chat_anim.play("chat_begin")
+	chat_label.text = text
+	chat_tween = create_tween()
+	chat_tween.tween_property(chat_label, "visible_ratio", 1.0, 0.05 * text.length()).from(0.0)
+	chat_tween.tween_interval(minf(2.5, text.length() * 0.5)) # wait 0.5 second for every letter in the chat max 2.5 seconds
+	chat_tween.finished.connect(chat_anim.play.bind("chat_end"), CONNECT_ONE_SHOT)
 
 func send_chat(text: String) -> void:
 	_chat.rpc(text)
