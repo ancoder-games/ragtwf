@@ -25,9 +25,11 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
 var chat_queue: Array[String] = []
 
+var _dead_animation_played: bool = false
+
 ## Not synchronized
 var health: int = 100:
-	set(value): health = clampi(value, 0, 100); _on_health_change()
+	set(value): _on_health_change(value); health = clampi(value, 0, 100)
 
 ## Static constructor for player scene
 static func create(id: int) -> Player:
@@ -69,15 +71,20 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 ## Not synchronized
-func _on_health_change() -> void:
-	camera.screen_shake(5, 0.05)
-	if health <= 0:
+func _on_health_change(new: int) -> void:
+	if new <= 0: # died
 		_died.rpc()
+		camera.screen_shake(10, 0.05)
+	elif new < health: # took damage
+		camera.screen_shake(5, 0.05)
+		_hurt.rpc()
 	else:
 		_hurt.rpc()
 
 func _on_dead_state_change() -> void:
 	if not is_node_ready(): return
+	if not dead: _dead_animation_played = false
+	if dead and not _dead_animation_played: _died(true)
 	revive_label.visible = dead
 
 func _apply_anims(input_dir: Vector2) -> void:
@@ -101,9 +108,15 @@ func _revive_others() -> void:
 				player._revive.rpc()
 
 @rpc("authority", "call_local", "reliable")
-func _died() -> void:
-	anim.play("death")
-	hand_anim.play("death")
+func _died(skip_anim: bool = false) -> void:
+	anim.play("death", 1.0, skip_anim)
+	hand_anim.play("death", 1.0, skip_anim)
+
+	if skip_anim:
+		anim.pause()
+		hand_anim.pause()
+	
+	_dead_animation_played = true
 	
 	if is_multiplayer_authority():
 		dead = true
