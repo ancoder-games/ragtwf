@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="3_1pu4b"]
 [ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="4_tlff8"]
 [ext_resource type="Script" uid="uid://qv02mc350qva" path="res://src/gameplay/player/camera.gd" id="5_1pu4b"]
+[ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="6_2i5c7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nkyv4"]
 texture = ExtResource("1_rtoqn")
@@ -10402,7 +10403,7 @@ tracks/0/path = NodePath("Player1/ChatLabel")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["Hello"],
@@ -10416,7 +10417,7 @@ tracks/1/path = NodePath("Player2/ChatLabel")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1.2333333),
+"times": PackedFloat32Array(2),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["Hi!"],
@@ -10732,6 +10733,12 @@ _data = {
 &"chat_end": SubResource("Animation_hmrcn")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tlff8"]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("6_2i5c7")
+
 [sub_resource type="Environment" id="Environment_tlff8"]
 background_mode = 3
 glow_enabled = true
@@ -10777,7 +10784,7 @@ position = Vector2(-67, 215)
 sprite_frames = SubResource("SpriteFrames_2i5c7")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.09445078
+frame_progress = 0.9154064
 
 [node name="Username" type="Label" parent="Player1" unique_id=2014493509]
 unique_name_in_owner = true
@@ -10799,7 +10806,7 @@ label_settings = SubResource("LabelSettings_w6s6o")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ChatLabel" type="Label" parent="Player1" unique_id=96544771 node_paths=PackedStringArray("chat_anim")]
+[node name="ChatLabel" type="Label" parent="Player1" unique_id=96544771 node_paths=PackedStringArray("chat_anim", "talk_sfx")]
 unique_name_in_owner = true
 visible = false
 z_index = 1
@@ -10823,10 +10830,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_tlff8")
 chat_anim = NodePath("ChatAnimation")
+talk_sfx = NodePath("../TalkSFX")
 
 [node name="ChatAnimation" type="AnimationPlayer" parent="Player1/ChatLabel" unique_id=1118203820]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_oc1ot")
+
+[node name="TalkSFX" type="AudioStreamPlayer2D" parent="Player1" unique_id=1616875991]
+stream = SubResource("AudioStreamRandomizer_tlff8")
+pitch_scale = 0.8
 
 [node name="Player2" type="AnimatedSprite2D" parent="." unique_id=410364534]
 unique_name_in_owner = true
@@ -10856,7 +10868,7 @@ label_settings = SubResource("LabelSettings_w6s6o")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ChatLabel" type="Label" parent="Player2" unique_id=324891136 node_paths=PackedStringArray("chat_anim")]
+[node name="ChatLabel" type="Label" parent="Player2" unique_id=324891136 node_paths=PackedStringArray("chat_anim", "talk_sfx")]
 visible = false
 z_index = 1
 anchors_preset = 8
@@ -10879,9 +10891,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_tlff8")
 chat_anim = NodePath("ChatAnimation")
+talk_sfx = NodePath("../TalkSFX")
 
 [node name="ChatAnimation" type="AnimationPlayer" parent="Player2/ChatLabel" unique_id=761511181]
 libraries/ = SubResource("AnimationLibrary_oc1ot")
+
+[node name="TalkSFX" type="AudioStreamPlayer2D" parent="Player2" unique_id=1699424861]
+stream = SubResource("AudioStreamRandomizer_tlff8")
+pitch_scale = 0.6
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1300817379]
 unique_name_in_owner = true

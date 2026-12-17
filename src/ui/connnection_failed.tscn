@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://fqqtue1kbeax" path="res://src/ui/connnection_failed.gd" id="2_03ysq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_03ysq"]
-font_size = 64
+font_size = 80
 font_color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="ConnnectionFailed" type="Control" unique_id=1964414063]
@@ -39,7 +39,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 20
 
 [node name="Label" type="Label" parent="Background/VBoxContainer" unique_id=404277041]
 layout_mode = 2
