@@ -4,7 +4,7 @@ class_name Readable
 @export var text: Control
 
 func _ready() -> void:
-	monitorable = false
+	monitorable = true
 	monitoring = true
 	collision_layer = 0
 	collision_mask = 2 # players

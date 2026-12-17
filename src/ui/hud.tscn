@@ -19,6 +19,43 @@ modulate_color = Color(0.47843137, 0.47843137, 0.47843137, 0.47843137)
 font = ExtResource("4_i4jpw")
 font_size = 32
 
+[sub_resource type="Animation" id="Animation_0isw4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r2cn7"]
+resource_name = "water_out"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.51, 0.51, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0isw4"]
+_data = {
+&"RESET": SubResource("Animation_0isw4"),
+&"water_out": SubResource("Animation_r2cn7")
+}
+
 [node name="HUD" type="Control" unique_id=1316523344]
 layout_mode = 3
 anchors_preset = 15
@@ -74,11 +111,13 @@ layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 10
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="MarginContainer2/VBoxContainer" unique_id=1773553562]
+[node name="WaterUnder" type="TextureProgressBar" parent="MarginContainer2/VBoxContainer" unique_id=1773553562]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_vertical = 8
-value = 28.0
+step = 0.01
+value = 100.0
 nine_patch_stretch = true
 stretch_margin_left = 8
 stretch_margin_top = 8
@@ -87,9 +126,29 @@ stretch_margin_bottom = 8
 texture_under = ExtResource("4_r2cn7")
 texture_progress = ExtResource("4_r2cn7")
 tint_under = Color(0.2, 0.2, 0.2, 1)
-tint_progress = Color(0.25, 0.65, 1, 1)
+tint_progress = Color(0.175, 0.45499998, 0.7, 1)
 
-[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/TextureProgressBar" unique_id=1071574347]
+[node name="WaterOver" type="TextureProgressBar" parent="MarginContainer2/VBoxContainer/WaterUnder" unique_id=1869969001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+step = 0.01
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 8
+stretch_margin_top = 8
+stretch_margin_right = 8
+stretch_margin_bottom = 8
+texture_progress = ExtResource("4_r2cn7")
+tint_progress = Color(0.2509804, 0.6509804, 1, 1)
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/WaterUnder" unique_id=1071574347]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -105,12 +164,16 @@ grow_vertical = 2
 text = "Water"
 label_settings = SubResource("LabelSettings_r2cn7")
 
+[node name="WaterAnimation" type="AnimationPlayer" parent="MarginContainer2/VBoxContainer/WaterUnder" unique_id=282900632]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_0isw4")
+
 [node name="HPUnder" type="TextureProgressBar" parent="MarginContainer2/VBoxContainer" unique_id=637162721]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_vertical = 8
-step = 0.1
+step = 0.01
 value = 100.0
 nine_patch_stretch = true
 stretch_margin_left = 8
@@ -120,7 +183,7 @@ stretch_margin_bottom = 8
 texture_under = ExtResource("4_r2cn7")
 texture_progress = ExtResource("4_r2cn7")
 tint_under = Color(0.2, 0.2, 0.2, 1)
-tint_progress = Color(0.69, 0.18112499, 0.1725, 1)
+tint_progress = Color(0.7, 0.18374999, 0.175, 1)
 
 [node name="HPOver" type="TextureProgressBar" parent="MarginContainer2/VBoxContainer/HPUnder" unique_id=1152886739]
 unique_name_in_owner = true
@@ -132,6 +195,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
+step = 0.01
 value = 100.0
 nine_patch_stretch = true
 stretch_margin_left = 8

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bknjdfo8oi6gs"]
 
 [ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="1_e1j6w"]
+[ext_resource type="Script" uid="uid://dib5xkxqtioyp" path="res://src/gameplay/objects/fountain.gd" id="1_tkqd2"]
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="2_ydxts"]
+[ext_resource type="Script" uid="uid://dfcx6vd7seaxn" path="res://src/gameplay/objects/readable.gd" id="3_tkqd2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hnitr"]
 atlas = ExtResource("1_e1j6w")
@@ -69,7 +72,28 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1j6w"]
 size = Vector2(48, 50)
 
+[sub_resource type="LabelSettings" id="LabelSettings_wxqyg"]
+font = ExtResource("2_ydxts")
+font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(1, 0)
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(0, 1)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(-1, 1)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-1, -1)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(0, -1)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80lqi"]
+size = Vector2(70, 52)
+
 [node name="Fountain" type="StaticBody2D" unique_id=954688442]
+collision_layer = 5
+script = ExtResource("1_tkqd2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1435780931]
 position = Vector2(0, 17)
@@ -80,3 +104,22 @@ frame_progress = 0.39619565
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352467837]
 position = Vector2(0, 24)
 shape = SubResource("RectangleShape2D_e1j6w")
+
+[node name="Text" type="Label" parent="." unique_id=777440150]
+offset_left = -36.0
+offset_top = -24.0
+offset_right = 112.0
+offset_bottom = -1.0
+scale = Vector2(0.5, 0.5)
+text = "Refill Water [E]"
+label_settings = SubResource("LabelSettings_wxqyg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Readable" type="Area2D" parent="." unique_id=1761523203 node_paths=PackedStringArray("text")]
+script = ExtResource("3_tkqd2")
+text = NodePath("../Text")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Readable" unique_id=2095298250]
+position = Vector2(0, 31)
+shape = SubResource("RectangleShape2D_80lqi")

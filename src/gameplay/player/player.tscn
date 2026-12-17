@@ -798,9 +798,6 @@ size = Vector2(30, 28)
 [node name="Player" type="CharacterBody2D" unique_id=1126856804]
 collision_layer = 2
 script = ExtResource("1_64h4j")
-speed = null
-username = null
-dead = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=356997953]
 unique_name_in_owner = true
@@ -879,7 +876,7 @@ grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0.5, 1)
-text = "123456789012345678901234567890"
+text = "Chat message..."
 label_settings = SubResource("LabelSettings_kjyqo")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -904,14 +901,13 @@ scale = Vector2(0.5, 0.5)
 text = "Revive me! [E]"
 label_settings = SubResource("LabelSettings_kjyqo")
 
-[node name="ReviveArea" type="Area2D" parent="." unique_id=1893506179]
+[node name="InteractArea" type="Area2D" parent="." unique_id=1893506179]
 unique_name_in_owner = true
 position = Vector2(0, -4)
 collision_layer = 0
-collision_mask = 2
-monitorable = false
+collision_mask = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ReviveArea" unique_id=445311119]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=445311119]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_xdbtd")
 debug_color = Color(0, 0.6, 0, 0.41960785)

@@ -21,7 +21,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var chat_anim: AnimationPlayer = %ChatAnimation
 @onready var transform_sync: TransformSynchronizer = %TransformSynchronizer
 @onready var revive_label: Label = %ReviveLabel
-@onready var revive_area: Area2D = %ReviveArea
+@onready var interact_area: Area2D = %InteractArea
 
 var chat_queue: Array[String] = []
 var chat_tween: Tween
@@ -31,6 +31,8 @@ var _dead_animation_played: bool = false
 ## Not synchronized
 var health: int = 100:
 	set(value): _on_health_change(value); health = clampi(value, 0, 100)
+var water: int = 100:
+	set(value): water = clampi(value, 0, 100)
 
 ## Static constructor for player scene
 static func create(id: int) -> Player:
@@ -62,12 +64,11 @@ func _physics_process(_delta: float) -> void:
 
 	_apply_anims(input_dir)
 
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and water >= 10:
 		_attack.rpc()
-		health -= 10
 
-	if Input.is_action_just_pressed("revive"):
-		_revive_others()
+	if Input.is_action_just_pressed("interact"):
+		_interact()
 
 	move_and_slide()
 
@@ -101,12 +102,17 @@ func _set_flip(flip: bool) -> void:
 	anim.flip_h = flip
 	hand_anim.flip_h = flip
 
-func _revive_others() -> void:
-	for body: Node in revive_area.get_overlapping_bodies():
+func _interact() -> void:
+	for body: Node in interact_area.get_overlapping_bodies():
 		if body is Player:
 			var player: Player = body
 			if player != self and player.dead:
 				player._revive.rpc()
+		
+		if body is Fountain:
+			if water < 100:
+				water = 100
+				hand_anim.play("attack", -1.0, true)
 
 @rpc("authority", "call_local", "reliable")
 func _died(skip_anim: bool = false) -> void:
@@ -134,7 +140,14 @@ func _hurt() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _attack() -> void:
-	hand_anim.play("attack")
+	if is_multiplayer_authority():
+		if hand_anim.animation != &"attack":
+			hand_anim.play("attack")
+			camera.screen_shake(2, 0.005)
+			await get_tree().create_timer(0.3).timeout
+			water -= 10
+	else:
+		hand_anim.play("attack")
 
 @rpc("any_peer", "call_remote", "reliable")
 func _revive() -> void:
