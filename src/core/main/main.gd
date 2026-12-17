@@ -1,7 +1,7 @@
 extends Node
 
 @onready var character_create: CharacterCreate = %CharacterCreate
-@onready var connecting: Control = %Connecting
+@onready var connecting: Connecting = %Connecting
 @onready var connection_failed: Control = %ConnectionFailed
 @onready var hud: HUD = %HUD
 
@@ -34,7 +34,7 @@ func _on_connected_to_server() -> void:
 	Log.info("Connected to server!")
 	# So the camera doesn't snap!
 	await get_tree().process_frame
-	connecting.hide()
+	connecting.disappear()
 
 func _on_connection_failed() -> void:
 	connection_failed.show()

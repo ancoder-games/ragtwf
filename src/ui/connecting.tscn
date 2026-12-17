@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b22kp5y3qj6en"]
 
 [ext_resource type="Theme" uid="uid://fvkxonfc3xaa" path="res://assets/themes/ui.tres" id="1_c1rk3"]
+[ext_resource type="Script" uid="uid://bh8hb4xot0n5i" path="res://src/ui/connecting.gd" id="2_v7ipy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_03ysq"]
 font_size = 80
@@ -52,6 +53,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_c1rk3")
+script = ExtResource("2_v7ipy")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1887444990]
 layout_mode = 1
