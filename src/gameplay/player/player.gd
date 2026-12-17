@@ -31,6 +31,8 @@ var chat_tween: Tween
 
 var _dead_animation_played: bool = false
 
+var hud_snap_animations: bool = true # so the hud does not play hp/water bar animations when player loads in
+
 ## Not synchronized
 var health: int = 100:
 	set(value): _on_health_change(value); health = clampi(value, 0, 100)
@@ -46,11 +48,23 @@ static func create(id: int) -> Player:
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
+func _save() -> void:
+	Saves.client_save.player_pos = position
+	Saves.client_save.player_health = health
+	Saves.client_save.player_water = water
+	Saves.client_save.player_dead = dead
+
 func _ready() -> void:
+	Saves.before_save_client.connect(_save)
 	if is_multiplayer_authority():
 		Global.local_player = self
 
-		username = Global.username
+		username = Saves.client_save.username
+		position = Saves.client_save.player_pos
+		health = Saves.client_save.player_health
+		water = Saves.client_save.player_water
+		dead = Saves.client_save.player_dead
+
 		camera.make_current()
 
 func _exit_tree() -> void:
@@ -71,7 +85,8 @@ func _physics_process(_delta: float) -> void:
 	_apply_anims(input_dir, sprinting)
 
 	if Input.is_action_just_pressed("attack") and water >= 10:
-		_attack.rpc()
+		# _attack.rpc()
+		health -= 10
 
 	if Input.is_action_just_pressed("interact"):
 		_interact()
@@ -177,6 +192,7 @@ func _chat(text: String) -> void:
 @rpc("authority", "call_local", "reliable")
 func _play_animation(anim_name: StringName, custom_speed: float = 1.0) -> void:
 	if anim.animation == "run":
+		step_sfx.pitch_scale = 1.25 * custom_speed
 		if not step_sfx.playing: step_sfx.play()
 
 	if anim.animation in ["run", "idle"] or not anim.is_playing():

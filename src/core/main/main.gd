@@ -4,12 +4,15 @@ extends Node
 @onready var connecting: Connecting = %Connecting
 @onready var connection_failed: Control = %ConnectionFailed
 @onready var hud: HUD = %HUD
+@onready var save_timer: Timer = %SaveTimer
 
 @onready var arena_area: Area2D = %ArenaArea
 
 @onready var players: Node2D = %Players
 
 func _ready() -> void:
+	save_timer.timeout.connect(Saves.save)
+
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 
@@ -18,12 +21,15 @@ func _ready() -> void:
 
 	if OS.has_feature("dedicated_server"):
 		Network.start_server()
+		save_timer.start()
 	else:
-		await character_create.prompt_async()
+		if Saves.fresh_save:
+			await character_create.prompt_async()
 		connecting.show()
 		Network.start_client(_get_server_url())
 
 	arena_area.body_entered.connect(_on_arena_entered)
+	arena_area.body_exited.connect(_on_arena_exited)
 
 func _get_server_url() -> String:
 	const RELEASE_URL: String = "wss://:%d" % Network.PORT
@@ -31,6 +37,8 @@ func _get_server_url() -> String:
 	return RELEASE_URL if not OS.is_debug_build() else DEBUG_URL
 
 func _on_connected_to_server() -> void:
+	save_timer.start()
+	
 	Log.info("Connected to server!")
 	# So the camera doesn't snap!
 	await get_tree().process_frame
@@ -56,4 +64,10 @@ func _on_arena_entered(body: Node) -> void:
 	if body is Player:
 		var player: Player = body
 		if player.is_multiplayer_authority():
-			pass
+			hud.boss_bar_appear()
+
+func _on_arena_exited(body: Node) -> void:
+	if body is Player:
+		var player: Player = body
+		if player.is_multiplayer_authority():
+			hud.boss_bar_disappear()

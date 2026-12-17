@@ -7,6 +7,7 @@ class_name HUD
 @onready var water_bar_under: TextureProgressBar = %WaterUnder
 @onready var water_bar_over: TextureProgressBar = %WaterOver
 @onready var water_bar_anim: AnimationPlayer = %WaterAnimation
+@onready var boss_bar_anim: AnimationPlayer = %BossBarAnimation
 
 func _ready() -> void:
     chat_box.text_submitted.connect(_on_chat)
@@ -33,6 +34,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func snap(current: float, target: float, diff: float) -> float:
     return target if abs(target - current) < diff else current
+
+func boss_bar_appear() -> void:
+    boss_bar_anim.play("appear")
+
+func boss_bar_disappear() -> void:
+    boss_bar_anim.play("disappear")
+
 
 func _process(delta: float) -> void:
     # unoptimized core:
@@ -61,3 +69,12 @@ func _process(delta: float) -> void:
         #     water_bar_under.value = water
         # else:
         water_bar_under.value = snap(lerpf(water_bar_under.value, water, 5.0 * delta), water, 0.01)
+
+        if Global.local_player.hud_snap_animations: # Snap values once and skip animations
+            Global.local_player.hud_snap_animations = false
+            
+            hp_bar_over.value = health
+            hp_bar_under.value = health
+
+            water_bar_over.value = water
+            water_bar_under.value = water

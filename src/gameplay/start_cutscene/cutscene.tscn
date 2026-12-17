@@ -10719,10 +10719,10 @@ tracks/1/path = NodePath(".:offset_transform_scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.099999905),
-"transitions": PackedFloat32Array(2, 1),
+"times": PackedFloat32Array(0, 0.0789683, 0.099999905),
+"transitions": PackedFloat32Array(2, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1, 0)]
+"values": [Vector2(1, 1), Vector2(1, 0.365), Vector2(1.1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oc1ot"]
@@ -10784,7 +10784,7 @@ position = Vector2(-67, 215)
 sprite_frames = SubResource("SpriteFrames_2i5c7")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.9154064
+frame_progress = 0.68427193
 
 [node name="Username" type="Label" parent="Player1" unique_id=2014493509]
 unique_name_in_owner = true

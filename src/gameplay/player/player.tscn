@@ -784,10 +784,10 @@ tracks/1/path = NodePath(".:offset_transform_scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.099999905),
-"transitions": PackedFloat32Array(2, 1),
+"times": PackedFloat32Array(0, 0.0789683, 0.099999905),
+"transitions": PackedFloat32Array(2, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1, 0)]
+"values": [Vector2(1, 1), Vector2(1, 0.365), Vector2(1.1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nem4e"]
@@ -941,6 +941,6 @@ max_distance = 300.0
 [node name="StepSFX" type="AudioStreamPlayer2D" parent="." unique_id=1392250935]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_hmrcn")
-volume_db = -10.0
+volume_db = -15.0
 pitch_scale = 1.25
 max_distance = 300.0

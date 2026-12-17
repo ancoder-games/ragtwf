@@ -37,5 +37,5 @@ func _on_continue_pressed() -> void:
 	username_input.grab_focus()
 	Log.info("User submitted username.")
 	if not _validate_input(): return
-	Global.username = username_input.text.to_ascii_buffer().get_string_from_ascii() # Remove illegal chars and replace with space
+	Saves.client_save.username = username_input.text.to_ascii_buffer().get_string_from_ascii() # Remove illegal chars and replace with space
 	prompt_done.emit()

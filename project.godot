@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://d1a48xysh3ts6"
 Network="*uid://18k3th18gt2m"
+Saves="*uid://bpwcgxo8wsrgh"
 
 [debug]
 
