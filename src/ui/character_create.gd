@@ -9,7 +9,8 @@ signal prompt_done
 @onready var username_input: LineEdit = %UsernameInput
 @onready var error_label: Label = %ErrorText
 @onready var continue_button: Button = %Continue
-@onready var background: Control = %Background
+@onready var cutscene_container: Control = %CutsceneContainer
+@onready var anim: AnimationPlayer = %AnimationPlayer
 
 func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
@@ -41,6 +42,7 @@ func _on_continue_pressed() -> void:
 	username_input.grab_focus()
 	Log.info("User submitted username.")
 	if not _validate_input(): return
+	continue_button.disabled = true
 	Saves.client_save.username = username_input.text.to_ascii_buffer().get_string_from_ascii() # Remove illegal chars and replace with space
 	
 	if show_cutscene:
@@ -50,6 +52,8 @@ func _on_continue_pressed() -> void:
 
 func _show_cutscene() -> void:
 	var cutscene: CutscenePlayer = cutscene_player.instantiate()
-	add_child(cutscene)
+	cutscene_container.add_child(cutscene)
+
+	anim.play("reveal_cutscene")
 	await cutscene.anim.animation_finished
 	cutscene.queue_free()

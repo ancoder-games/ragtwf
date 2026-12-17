@@ -17,6 +17,67 @@ line_spacing = 6.0
 font_size = 32
 font_color = Color(0.2, 0.2, 0.2, 1)
 
+[sub_resource type="Animation" id="Animation_r02jq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_yw46g"]
+resource_name = "reveal_cutscene"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rp168"]
+_data = {
+&"RESET": SubResource("Animation_r02jq"),
+&"reveal_cutscene": SubResource("Animation_yw46g")
+}
+
 [node name="CharacterCreate" type="Control" unique_id=300306899]
 layout_mode = 3
 anchors_preset = 15
@@ -27,6 +88,15 @@ grow_vertical = 2
 theme = ExtResource("1_c5o5d")
 script = ExtResource("2_rhm5y")
 cutscene_player = ExtResource("3_r02jq")
+
+[node name="CutsceneContainer" type="Control" parent="." unique_id=473051358]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Background" type="ColorRect" parent="." unique_id=1436258357]
 unique_name_in_owner = true
@@ -109,3 +179,7 @@ Progress is saved!"
 label_settings = SubResource("LabelSettings_rhm5y")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1960122558]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_rp168")

@@ -14,3 +14,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_released("debug_fast_cutscene") and OS.is_debug_build():
 		Engine.time_scale = 1.0
+
+func _exit_tree() -> void:
+	if OS.is_debug_build(): Engine.time_scale = 1.0
