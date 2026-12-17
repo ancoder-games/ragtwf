@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cem07vlayo1jy" path="res://src/core/main/main.gd" id="1_6t2ow"]
 [ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="2_eijcj"]
 [ext_resource type="PackedScene" uid="uid://btnagtqfxkl1w" path="res://src/gameplay/objects/sign.tscn" id="3_hnitr"]
+[ext_resource type="PackedScene" uid="uid://bknjdfo8oi6gs" path="res://src/gameplay/objects/fountain.tscn" id="4_ahfbv"]
 [ext_resource type="PackedScene" uid="uid://d1xyj26hyrbgb" path="res://src/ui/character_create.tscn" id="4_yfg2f"]
 [ext_resource type="PackedScene" uid="uid://b22kp5y3qj6en" path="res://src/ui/connecting.tscn" id="5_ijhwt"]
 [ext_resource type="PackedScene" uid="uid://devjdqg10dcat" path="res://src/ui/hud.tscn" id="6_ahfbv"]
@@ -5327,15 +5328,15 @@ texture = ExtResource("2_eijcj")
 62:4/0 = 0
 63:4/0 = 0
 65:4/0 = 0
-65:4/0/y_sort_origin = -8
+65:4/0/y_sort_origin = 8
 66:4/0 = 0
-66:4/0/y_sort_origin = -8
+66:4/0/y_sort_origin = 8
 67:4/0 = 0
-67:4/0/y_sort_origin = -8
+67:4/0/y_sort_origin = 8
 68:4/0 = 0
-68:4/0/y_sort_origin = -8
+68:4/0/y_sort_origin = 8
 69:4/0 = 0
-69:4/0/y_sort_origin = -8
+69:4/0/y_sort_origin = 8
 71:4/0 = 0
 72:4/0 = 0
 73:4/0 = 0
@@ -5402,14 +5403,15 @@ texture = ExtResource("2_eijcj")
 62:5/0 = 0
 63:5/0 = 0
 65:5/0 = 0
-65:5/0/y_sort_origin = -8
+65:5/0/y_sort_origin = 8
 66:5/0 = 0
-66:5/0/y_sort_origin = -8
+66:5/0/y_sort_origin = 8
 67:5/0 = 0
+67:5/0/y_sort_origin = 8
 68:5/0 = 0
-68:5/0/y_sort_origin = -8
+68:5/0/y_sort_origin = 8
 69:5/0 = 0
-69:5/0/y_sort_origin = -8
+69:5/0/y_sort_origin = 8
 71:5/0 = 0
 72:5/0 = 0
 73:5/0 = 0
@@ -5491,15 +5493,15 @@ texture = ExtResource("2_eijcj")
 62:6/0 = 0
 63:6/0 = 0
 65:6/0 = 0
-65:6/0/y_sort_origin = -8
+65:6/0/y_sort_origin = 8
 66:6/0 = 0
-66:6/0/y_sort_origin = -8
+66:6/0/y_sort_origin = 8
 67:6/0 = 0
 67:6/0/y_sort_origin = 8
 68:6/0 = 0
-68:6/0/y_sort_origin = -8
+68:6/0/y_sort_origin = 8
 69:6/0 = 0
-69:6/0/y_sort_origin = -8
+69:6/0/y_sort_origin = 8
 71:6/0 = 0
 72:6/0 = 0
 73:6/0 = 0
@@ -10371,6 +10373,9 @@ script = ExtResource("1_6t2ow")
 
 [node name="Map" type="Node2D" parent="." unique_id=491890412]
 y_sort_enabled = true
+
+[node name="Fountain" parent="Map" unique_id=954688442 instance=ExtResource("4_ahfbv")]
+position = Vector2(82, 196)
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="Map" unique_id=879067454]
 _spawnable_scenes = PackedStringArray("uid://c8dcd0qqmulc2")

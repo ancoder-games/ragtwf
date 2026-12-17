@@ -2,6 +2,48 @@
 
 [ext_resource type="Theme" uid="uid://fvkxonfc3xaa" path="res://assets/themes/ui.tres" id="1_c1rk3"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_03ysq"]
+font_size = 80
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="Animation" id="Animation_c1rk3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Connecting to server..."]
+}
+
+[sub_resource type="Animation" id="Animation_v7ipy"]
+resource_name = "default"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Connecting to server.", "Connecting to server..", "Connecting to server...", "Connecting to server."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58vjo"]
+_data = {
+&"RESET": SubResource("Animation_c1rk3"),
+&"default": SubResource("Animation_v7ipy")
+}
+
 [node name="Connecting" type="Control" unique_id=932608119]
 layout_mode = 3
 anchors_preset = 15
@@ -18,9 +60,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.9098039, 0.9098039, 0.9098039, 1)
 
-[node name="Label" type="Label" parent="Background" unique_id=908375192]
+[node name="ConnectLabel" type="Label" parent="Background" unique_id=908375192]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -33,5 +75,11 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 64
 text = "Connecting to server..."
+label_settings = SubResource("LabelSettings_03ysq")
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/ConnectLabel" unique_id=189252025]
+libraries/ = SubResource("AnimationLibrary_58vjo")
+autoplay = &"default"

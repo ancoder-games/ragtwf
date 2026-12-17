@@ -28,6 +28,7 @@ stacked_shadow_5/offset = Vector2(0, -1)
 stacked_shadow_5/color = Color(1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6wdry"]
+size = Vector2(12, 14)
 
 [node name="Sign" type="StaticBody2D" unique_id=402249211]
 
@@ -55,5 +56,5 @@ script = ExtResource("3_f33wx")
 text = NodePath("../Text")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Readable" unique_id=1517348414]
-position = Vector2(0, 10)
+position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_6wdry")

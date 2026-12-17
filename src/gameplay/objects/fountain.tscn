@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bknjdfo8oi6gs"]
+
+[ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="1_e1j6w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnitr"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(992, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahfbv"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1040, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgxaa"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1088, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmjip"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1136, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dki3"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1184, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwd4t"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1232, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhps3"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1280, 562, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhkgo"]
+atlas = ExtResource("1_e1j6w")
+region = Rect2(1328, 562, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sy3gf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnitr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahfbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgxaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmjip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dki3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwd4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhps3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhkgo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1j6w"]
+size = Vector2(48, 50)
+
+[node name="Fountain" type="StaticBody2D" unique_id=954688442]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1435780931]
+position = Vector2(0, 17)
+sprite_frames = SubResource("SpriteFrames_sy3gf")
+autoplay = "default"
+frame_progress = 0.39619565
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352467837]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_e1j6w")

@@ -3,6 +3,7 @@ class_name TransformSynchronizer
 
 @export var target: Node2D
 @export var time_between_sync: float = 1.0 / 20.0
+@export var interpolation_speed: float = 15.0
 
 var _sync_timer: float = 0.0
 var _do_teleport: bool = false
@@ -49,4 +50,9 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if is_multiplayer_authority(): return
-	target.global_position = target.global_position.lerp(_last_sync_pos, 10.0 * delta)
+	
+	if target.global_position.distance_squared_to(_last_sync_pos) > (100 * 100): # if it is further than 100px away
+		target.global_position = _last_sync_pos
+	else:
+		var weight: float = 1.0 - exp(-interpolation_speed * delta)
+		target.global_position = target.global_position.lerp(_last_sync_pos, weight)

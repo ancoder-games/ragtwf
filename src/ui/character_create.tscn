@@ -4,9 +4,17 @@
 [ext_resource type="Script" uid="uid://cl63rblukvh8x" path="res://src/ui/character_create.gd" id="2_rhm5y"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_c1rk3"]
-font_size = 32
+font_size = 64
+font_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_c5o5d"]
+font_size = 32
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rhm5y"]
+line_spacing = 6.0
+font_size = 32
+font_color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="CharacterCreate" type="Control" unique_id=300306899]
 layout_mode = 3
@@ -25,7 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.90881056, 0.90881103, 0.9088109, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Background" unique_id=1435519011]
 layout_mode = 1
@@ -40,39 +48,61 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 12
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Background/VBoxContainer" unique_id=2072233158]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 8
 
 [node name="Prompt" type="Label" parent="Background/VBoxContainer/VBoxContainer" unique_id=997137769]
 layout_mode = 2
-text = "Pick a username:"
+text = "Enter username:"
 label_settings = SubResource("LabelSettings_c1rk3")
-horizontal_alignment = 1
-
-[node name="ErrorText" type="Label" parent="Background/VBoxContainer/VBoxContainer" unique_id=719350636]
-unique_name_in_owner = true
-layout_mode = 2
-text = "You can't change this later!"
-label_settings = SubResource("LabelSettings_c5o5d")
 horizontal_alignment = 1
 
 [node name="UsernameInput" type="LineEdit" parent="Background/VBoxContainer/VBoxContainer" unique_id=1429676671]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/caret_width = 5
+theme_override_font_sizes/font_size = 48
 placeholder_text = "Username"
 alignment = 1
 max_length = 10
 keep_editing_on_text_submit = true
+caret_blink = true
+
+[node name="ErrorText" type="Label" parent="Background/VBoxContainer/VBoxContainer" unique_id=719350636]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Error!"
+label_settings = SubResource("LabelSettings_c5o5d")
+horizontal_alignment = 1
 
 [node name="Continue" type="Button" parent="Background/VBoxContainer" unique_id=755770876]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 48
 text = "Continue"
+
+[node name="Info" type="Label" parent="Background" unique_id=1682492017]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -401.0
+offset_top = 132.0
+offset_right = 401.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You will not be able to change your username later!
+Progress is saved!"
+label_settings = SubResource("LabelSettings_rhm5y")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -11,6 +11,8 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	username_input.text_submitted.connect(func(_new_text: String) -> void: _on_continue_pressed())
 
+	error_label.hide()
+
 func prompt_async() -> void:
 	show()
 	username_input.grab_focus()
@@ -20,13 +22,16 @@ func prompt_async() -> void:
 func _validate_input() -> bool:
 	var input: String = username_input.text
 	if input.length() < 3:
-		error_label.text = "Too short!"
+		_set_error("Too short!")
 		return false
 	if input.length() > 10:
-		error_label.text = "Too long!"
+		_set_error("Too long!")
 		return false
-
 	return true
+
+func _set_error(error: String) -> void:
+	error_label.show()
+	error_label.text = error
 
 func _on_continue_pressed() -> void:
 	username_input.grab_focus()

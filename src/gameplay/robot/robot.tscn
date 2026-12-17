@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cdcgbch57q34e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x708w"]
+animations = []
+
+[node name="Robot" type="CharacterBody2D" unique_id=1859974744]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151722158]
+position = Vector2(0, -48)
+sprite_frames = SubResource("SpriteFrames_x708w")
+animation = &""
