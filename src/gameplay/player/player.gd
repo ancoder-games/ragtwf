@@ -24,6 +24,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var revive_label: Label = %ReviveLabel
 @onready var interact_area: Area2D = %InteractArea
 @onready var chat_sfx: AudioStreamPlayer2D = %ChatSFX
+@onready var step_sfx: AudioStreamPlayer2D = %StepSFX
 
 var chat_queue: Array[String] = []
 var chat_tween: Tween
@@ -175,6 +176,9 @@ func _chat(text: String) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _play_animation(anim_name: StringName, custom_speed: float = 1.0) -> void:
+	if anim.animation == "run":
+		if not step_sfx.playing: step_sfx.play()
+
 	if anim.animation in ["run", "idle"] or not anim.is_playing():
 		anim.play(anim_name, custom_speed)
 	
