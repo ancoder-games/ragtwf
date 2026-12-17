@@ -61,6 +61,7 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("attack"):
 		_attack.rpc()
+		health -= 10
 
 	if Input.is_action_just_pressed("revive"):
 		_revive_others()
