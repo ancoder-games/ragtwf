@@ -10429,7 +10429,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_0snmo"]
 resource_name = "default"
-length = 95.0
+length = 98.0
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -11788,6 +11788,7 @@ stacked_shadow_0/offset = Vector2(1, 0)
 stacked_shadow_0/color = Color(1, 1, 1, 1)
 stacked_shadow_1/offset = Vector2(0, 1)
 stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/offset = Vector2(2, 2)
 stacked_shadow_2/color = Color(1, 1, 1, 1)
 stacked_shadow_3/offset = Vector2(-1, 1)
 stacked_shadow_3/color = Color(1, 1, 1, 1)

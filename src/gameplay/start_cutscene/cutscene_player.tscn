@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://baedjj5akbk2s"]
+
+[ext_resource type="Script" uid="uid://ciiqa3ttsi8gq" path="res://src/gameplay/start_cutscene/cutscene_player.gd" id="1_n7hj1"]
+[ext_resource type="PackedScene" uid="uid://bgia0utcymlvh" path="res://src/gameplay/start_cutscene/cutscene.tscn" id="2_3g0hx"]
+
+[node name="CutscenePlayer" type="Control" unique_id=1519147325 node_paths=PackedStringArray("anim")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n7hj1")
+anim = NodePath("SubViewportContainer/SubViewport/Cutscene/CutsceneAnimation")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=26154371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1570899347]
+disable_3d = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+audio_listener_enable_2d = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Cutscene" parent="SubViewportContainer/SubViewport" unique_id=834342187 instance=ExtResource("2_3g0hx")]
+
+[editable path="SubViewportContainer/SubViewport/Cutscene"]
