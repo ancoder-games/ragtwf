@@ -27,7 +27,11 @@ func _ready() -> void:
 	else:
 		if Saves.fresh_save:
 			await character_create.prompt_async()
-		connecting.appear()
+			await connecting.appear()
+		else:
+			connecting.show()
+			
+		character_create.hide()
 		Network.start_client(_get_server_url())
 
 	arena_area.body_entered.connect(_on_arena_entered)

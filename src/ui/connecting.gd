@@ -11,3 +11,4 @@ func disappear() -> void:
 
 func appear() -> void:
 	anim.play("appear")
+	await anim.animation_finished

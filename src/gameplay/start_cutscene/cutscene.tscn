@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cekxa0vvk0c2m" path="res://assets/textures/character_animations/Idle 64x32.png" id="10_j25ce"]
 [ext_resource type="Texture2D" uid="uid://dsdemmirdwq6l" path="res://assets/textures/character_animations/Run 64x32.png" id="11_pgkrk"]
 [ext_resource type="Texture2D" uid="uid://b3fp0qxsmieya" path="res://assets/textures/character_animations/Sitting 64x32.png" id="12_gpg4c"]
+[ext_resource type="Texture2D" uid="uid://dxwg6f27yw4ep" path="res://assets/textures/vecteezy_japanese-taiyaki-fish-shaped-waffle-pancake-pixel-art-food_80879699.png" id="15_jgohe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nkyv4"]
 texture = ExtResource("1_rtoqn")
@@ -10429,7 +10430,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_0snmo"]
 resource_name = "default"
-length = 98.0
+length = 99.0
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -10437,10 +10438,10 @@ tracks/0/path = NodePath("Player1/ChatLabel")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(4.1666665, 17.9, 21.5, 43.37456, 47.433334, 50, 52.4, 55.5, 62.611618, 65.271324, 67.774254, 71.18956, 74.53333, 78.8, 81.865524, 84.15722, 93.96667),
+"times": PackedFloat32Array(4.1666665, 17.9, 21.5, 43.37456, 47.433334, 50, 52.4, 55.5, 62.611618, 65.271324, 67.774254, 71.36667, 74.53333, 78.8, 81.865524, 84.15722, 93.96667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "values": [{
-"args": ["What happened!?"],
+"args": ["What happened?!"],
 "method": &"display"
 }, {
 "args": ["NOOO! That's terrible!!!"],
@@ -10449,7 +10450,7 @@ tracks/0/keys = {
 "args": ["What are we going to do?"],
 "method": &"display"
 }, {
-"args": ["Don't worry, we WILL get it back!"],
+"args": ["Don't worry, WE will get it back!"],
 "method": &"display"
 }, {
 "args": ["With the power of..."],
@@ -10464,19 +10465,19 @@ tracks/0/keys = {
 "args": ["together!"],
 "method": &"display"
 }, {
-"args": ["but also..."],
+"args": ["I have an idea!"],
 "method": &"display"
 }, {
 "args": ["technically it's a robot..."],
 "method": &"display"
 }, {
-"args": ["so we can do this:"],
+"args": ["so we can do this to attack:"],
 "method": &"display"
 }, {
 "args": ["by pressing [SPACE]"],
 "method": &"display"
 }, {
-"args": ["and refilling your water at the fountain!"],
+"args": ["Refill your water at the fountain!"],
 "method": &"display"
 }, {
 "args": ["Move with [WASD]"],
@@ -10554,7 +10555,7 @@ tracks/4/path = NodePath("Player1/HandAnimations:animation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 69.49167, 70.36667),
+"times": PackedFloat32Array(0, 69.691666, 70.566666),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [&"idle", &"attack", &"idle"]
@@ -12014,3 +12015,7 @@ libraries/ = SubResource("AnimationLibrary_oc1ot")
 [node name="TalkSFX" type="AudioStreamPlayer2D" parent="Robot" unique_id=897880824]
 stream = SubResource("AudioStreamRandomizer_tlff8")
 pitch_scale = 0.5
+
+[node name="VecteezyJapaneseTaiyakiFishShapedWafflePancakePixelArtFood80879699" type="Sprite2D" parent="." unique_id=1621005135]
+position = Vector2(42, 0)
+texture = ExtResource("15_jgohe")

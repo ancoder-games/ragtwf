@@ -22,7 +22,6 @@ func prompt_async() -> void:
 	show()
 	username_input.grab_focus()
 	await prompt_done
-	hide()
 
 func _validate_input() -> bool:
 	var input: String = username_input.text

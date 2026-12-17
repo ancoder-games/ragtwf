@@ -12,6 +12,9 @@ class_name HUD
 func _ready() -> void:
     chat_box.text_submitted.connect(_on_chat)
 
+    chat_box.focus_entered.connect(func() -> void: chat_box.placeholder_text = "Enter message...")
+    chat_box.focus_exited.connect(func() -> void: chat_box.placeholder_text = "Press [T] to chat!")
+
 func _on_chat(text: String) -> void:
     chat_box.release_focus()
     chat_box.text = ""
