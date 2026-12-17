@@ -10465,7 +10465,6 @@ visible = false
 
 [node name="Connecting" parent="UI" unique_id=932608119 instance=ExtResource("5_ijhwt")]
 unique_name_in_owner = true
-visible = false
 
 [node name="ConnectionFailed" parent="UI" unique_id=1964414063 instance=ExtResource("6_ijhwt")]
 unique_name_in_owner = true

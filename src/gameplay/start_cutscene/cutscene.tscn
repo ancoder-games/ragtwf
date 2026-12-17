@@ -11784,17 +11784,17 @@ font = ExtResource("3_1pu4b")
 font_size = 32
 font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
 stacked_shadow_count = 6
-stacked_shadow_0/offset = Vector2(1, 0)
+stacked_shadow_0/offset = Vector2(2, 0)
 stacked_shadow_0/color = Color(1, 1, 1, 1)
-stacked_shadow_1/offset = Vector2(0, 1)
+stacked_shadow_1/offset = Vector2(0, 2)
 stacked_shadow_1/color = Color(1, 1, 1, 1)
 stacked_shadow_2/offset = Vector2(2, 2)
 stacked_shadow_2/color = Color(1, 1, 1, 1)
-stacked_shadow_3/offset = Vector2(-1, 1)
+stacked_shadow_3/offset = Vector2(-2, 2)
 stacked_shadow_3/color = Color(1, 1, 1, 1)
-stacked_shadow_4/offset = Vector2(-1, -1)
+stacked_shadow_4/offset = Vector2(-2, -2)
 stacked_shadow_4/color = Color(1, 1, 1, 1)
-stacked_shadow_5/offset = Vector2(0, -1)
+stacked_shadow_5/offset = Vector2(0, -2)
 stacked_shadow_5/color = Color(1, 1, 1, 1)
 
 [node name="Cutscene" type="Node2D" unique_id=834342187]

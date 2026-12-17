@@ -19,13 +19,15 @@ func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 
+	connecting.hide()
+
 	if OS.has_feature("dedicated_server"):
 		Network.start_server()
 		save_timer.start()
 	else:
 		if Saves.fresh_save:
 			await character_create.prompt_async()
-		connecting.show()
+		connecting.appear()
 		Network.start_client(_get_server_url())
 
 	arena_area.body_entered.connect(_on_arena_entered)

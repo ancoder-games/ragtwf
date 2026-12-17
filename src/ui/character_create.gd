@@ -57,4 +57,4 @@ func _show_cutscene() -> void:
 
 	anim.play("reveal_cutscene")
 	await cutscene.anim.animation_finished
-	cutscene.queue_free()
+	get_tree().create_timer(0.1).timeout.connect(cutscene.queue_free, CONNECT_ONE_SHOT)
