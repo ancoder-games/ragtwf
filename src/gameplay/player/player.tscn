@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b3fp0qxsmieya" path="res://assets/textures/character_animations/Sitting 64x32.png" id="8_xdbtd"]
 [ext_resource type="Script" uid="uid://qv02mc350qva" path="res://src/gameplay/player/camera.gd" id="9_nem4e"]
 [ext_resource type="Script" uid="uid://epkpdxe0ev2k" path="res://src/core/networking/transform_synchronizer.gd" id="9_rdc6l"]
+[ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="12_hmrcn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nor3r"]
 atlas = ExtResource("1_kh5p4")
@@ -795,6 +796,12 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xdbtd"]
 size = Vector2(30, 28)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nem4e"]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("12_hmrcn")
+
 [node name="Player" type="CharacterBody2D" unique_id=1126856804]
 collision_layer = 2
 script = ExtResource("1_64h4j")
@@ -911,3 +918,7 @@ collision_mask = 6
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_xdbtd")
 debug_color = Color(0, 0.6, 0, 0.41960785)
+
+[node name="ChatSFX" type="AudioStreamPlayer2D" parent="." unique_id=884397403]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_nem4e")
