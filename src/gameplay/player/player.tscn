@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dsdemmirdwq6l" path="res://assets/textures/character_animations/Run 64x32.png" id="4_sjr3t"]
 [ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="8_uia4o"]
 [ext_resource type="Texture2D" uid="uid://b3fp0qxsmieya" path="res://assets/textures/character_animations/Sitting 64x32.png" id="8_xdbtd"]
+[ext_resource type="Script" uid="uid://qv02mc350qva" path="res://src/gameplay/player/camera.gd" id="9_nem4e"]
 [ext_resource type="Script" uid="uid://epkpdxe0ev2k" path="res://src/core/networking/transform_synchronizer.gd" id="9_rdc6l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nor3r"]
@@ -771,6 +772,7 @@ limit_right = 240
 limit_bottom = 286
 limit_smoothed = true
 position_smoothing_speed = 10.0
+script = ExtResource("9_nem4e")
 
 [node name="AnimationSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=862897607]
 replication_config = SubResource("SceneReplicationConfig_64h4j")

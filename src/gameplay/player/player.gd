@@ -15,7 +15,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 @onready var hand_anim: AnimatedSprite2D = %HandAnimations
-@onready var camera: Camera2D = %Camera2D
+@onready var camera: Camera = %Camera2D
 @onready var username_label: Label = %Username
 @onready var chat_label: Label = %ChatLabel
 @onready var chat_anim: AnimationPlayer = %ChatAnimation
@@ -25,6 +25,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
 var chat_queue: Array[String] = []
 
+## Not synchronized
 var health: int = 100:
 	set(value): health = clampi(value, 0, 100); _on_health_change()
 
@@ -66,7 +67,9 @@ func _physics_process(_delta: float) -> void:
 
 	move_and_slide()
 
+## Not synchronized
 func _on_health_change() -> void:
+	camera.screen_shake(5, 0.05)
 	if health <= 0:
 		_died.rpc()
 	else:
