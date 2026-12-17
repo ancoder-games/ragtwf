@@ -48,6 +48,7 @@ func _on_continue_pressed() -> void:
 	if show_cutscene:
 		await _show_cutscene()
 
+	Saves.save() # Save so that even if the user fails to connect to the server, they won't have to watch the cutscene again
 	prompt_done.emit()
 
 func _show_cutscene() -> void:
