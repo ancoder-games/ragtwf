@@ -108,11 +108,13 @@ func _interact() -> void:
 			var player: Player = body
 			if player != self and player.dead:
 				player._revive.rpc()
+				return # do not refill if already revived
 		
 		if body is Fountain:
 			if water < 100:
 				water = 100
-				hand_anim.play("attack", -1.0, true)
+				_refill.rpc()
+				return # do not do next action if already revived (if i implement it)
 
 @rpc("authority", "call_local", "reliable")
 func _died(skip_anim: bool = false) -> void:
@@ -134,6 +136,10 @@ func _sit() -> void:
 	hand_anim.play("sit")
 
 @rpc("authority", "call_local", "reliable")
+func _refill() -> void:
+	hand_anim.play("attack", -1.0, true)
+
+@rpc("authority", "call_local", "reliable")
 func _hurt() -> void:
 	anim.play("damage")
 	hand_anim.play("damage")
@@ -143,7 +149,6 @@ func _attack() -> void:
 	if is_multiplayer_authority():
 		if hand_anim.animation != &"attack":
 			hand_anim.play("attack")
-			camera.screen_shake(2, 0.005)
 			await get_tree().create_timer(0.3).timeout
 			water -= 10
 	else:
