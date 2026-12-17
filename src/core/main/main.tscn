@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b22kp5y3qj6en" path="res://src/ui/connecting.tscn" id="5_ijhwt"]
 [ext_resource type="PackedScene" uid="uid://devjdqg10dcat" path="res://src/ui/hud.tscn" id="6_ahfbv"]
 [ext_resource type="PackedScene" uid="uid://4y2jrwf0vx3g" path="res://src/ui/connnection_failed.tscn" id="6_ijhwt"]
+[ext_resource type="PackedScene" uid="uid://cdcgbch57q34e" path="res://src/gameplay/robot/robot.tscn" id="9_qgxaa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ahfbv"]
 texture = ExtResource("2_eijcj")
@@ -10382,6 +10383,8 @@ spawn_path = NodePath("../Players")
 unique_name_in_owner = true
 y_sort_enabled = true
 position = Vector2(0, 222)
+
+[node name="Robot" parent="Map" unique_id=1859974744 instance=ExtResource("9_qgxaa")]
 
 [node name="Ground" type="TileMapLayer" parent="Map" unique_id=1092634869]
 z_index = -1

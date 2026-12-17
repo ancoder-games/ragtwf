@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cdcgbch57q34e"]
 
+[ext_resource type="Script" uid="uid://bq1ydjxt1grjj" path="res://src/gameplay/robot/robot.gd" id="1_8bat8"]
 [ext_resource type="Texture2D" uid="uid://2vgg0phdvirl" path="res://assets/textures/robot_sheet.png" id="1_rgdm4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tckp8"]
@@ -439,12 +440,18 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgdm4"]
+
 [node name="Robot" type="CharacterBody2D" unique_id=1859974744]
+script = ExtResource("1_8bat8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151722158]
-position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_x708w")
 animation = &"flash"
 autoplay = "idle"
 frame = 7
 frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651008554]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_rgdm4")

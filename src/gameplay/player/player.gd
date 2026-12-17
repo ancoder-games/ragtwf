@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 ## "Just use a state machine!"
+# A hacker's favorite type of netcode
 
 const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
@@ -85,9 +86,8 @@ func _physics_process(_delta: float) -> void:
 	_apply_anims(input_dir, sprinting)
 
 	if Input.is_action_just_pressed("attack") and water >= 10:
-		# _attack.rpc()
-		health -= 10
-
+		_attack.rpc()
+	
 	if Input.is_action_just_pressed("interact"):
 		_interact()
 
@@ -95,6 +95,7 @@ func _physics_process(_delta: float) -> void:
 
 ## Not synchronized
 func _on_health_change(new: int) -> void:
+	if new == health: return
 	if new <= 0: # died
 		_died.rpc()
 		camera.screen_shake(10, 0.05)
