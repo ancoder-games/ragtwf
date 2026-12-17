@@ -6,6 +6,7 @@ class_name Player
 const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 
 @export var speed: float = 75.0
+@export var sprint_speed: float = 125.0
 @export var username: String = "Player":
 	set(value):
 		username = value
@@ -59,10 +60,13 @@ func _physics_process(_delta: float) -> void:
 	if dead: return
 	if get_viewport().gui_get_focus_owner(): return # If interacting with UI
 
+	var sprinting: bool = Input.is_action_pressed("sprint")
 	var input_dir: Vector2 = Input.get_vector("left", "right", "up", "down")
-	velocity = speed * input_dir
+	velocity = (sprint_speed if sprinting else speed) * input_dir
 
-	_apply_anims(input_dir)
+	camera.target_zoom = 3.95 if sprinting else 4.0
+
+	_apply_anims(input_dir, sprinting)
 
 	if Input.is_action_just_pressed("attack") and water >= 10:
 		_attack.rpc()
@@ -89,12 +93,12 @@ func _on_dead_state_change() -> void:
 	if dead and not _dead_animation_played: _died(true)
 	revive_label.visible = dead
 
-func _apply_anims(input_dir: Vector2) -> void:
+func _apply_anims(input_dir: Vector2, sprinting: bool) -> void:
 	if input_dir.x != 0:
 		_set_flip(signf(input_dir.x) == -1)
 
 	if input_dir != Vector2.ZERO:
-		_play_animation.rpc("run")
+		_play_animation.rpc("run", 1.5 if sprinting else 1.0)
 	else:
 		_play_animation.rpc("idle")
 
@@ -169,12 +173,12 @@ func _chat(text: String) -> void:
 	_display_chat(text)
 
 @rpc("authority", "call_local", "reliable")
-func _play_animation(anim_name: StringName) -> void:
+func _play_animation(anim_name: StringName, custom_speed: float = 1.0) -> void:
 	if anim.animation in ["run", "idle"] or not anim.is_playing():
-		anim.play(anim_name)
+		anim.play(anim_name, custom_speed)
 	
 	if hand_anim.sprite_frames.has_animation(anim_name) and (hand_anim.animation in ["run", "idle"] or not hand_anim.is_playing()):
-		hand_anim.play(anim_name)
+		hand_anim.play(anim_name, custom_speed)
 	else:
 		hand_anim.play("none")
 
