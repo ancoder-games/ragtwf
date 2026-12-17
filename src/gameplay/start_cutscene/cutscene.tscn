@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bgia0utcymlvh"]
 
 [ext_resource type="Texture2D" uid="uid://wtke8h0ufqv6" path="res://assets/textures/winter_tiles.png" id="1_rtoqn"]
+[ext_resource type="Script" uid="uid://diwjs7r5fhtrc" path="res://src/gameplay/start_cutscene/cutscene.gd" id="1_tlff8"]
 [ext_resource type="Texture2D" uid="uid://8roc21prhspq" path="res://assets/textures/Character 1 v2.png" id="2_0snmo"]
 [ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="3_1pu4b"]
 [ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="4_tlff8"]
@@ -10408,6 +10409,20 @@ tracks/0/keys = {
 "method": &"display"
 }]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player2/ChatLabel")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["Hi!"],
+"method": &"display"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1pu4b"]
 _data = {
@@ -10717,7 +10732,17 @@ _data = {
 &"chat_end": SubResource("Animation_hmrcn")
 }
 
+[sub_resource type="Environment" id="Environment_tlff8"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.05
+adjustment_enabled = true
+adjustment_brightness = 1.1
+adjustment_contrast = 0.9
+adjustment_saturation = 1.1
+
 [node name="Cutscene" type="Node2D" unique_id=834342187]
+script = ExtResource("1_tlff8")
 
 [node name="Map" type="Node2D" parent="." unique_id=387070614]
 y_sort_enabled = true
@@ -10752,7 +10777,7 @@ position = Vector2(-67, 215)
 sprite_frames = SubResource("SpriteFrames_2i5c7")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.40719786
+frame_progress = 0.09445078
 
 [node name="Username" type="Label" parent="Player1" unique_id=2014493509]
 unique_name_in_owner = true
@@ -10803,6 +10828,61 @@ chat_anim = NodePath("ChatAnimation")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_oc1ot")
 
+[node name="Player2" type="AnimatedSprite2D" parent="." unique_id=410364534]
+unique_name_in_owner = true
+position = Vector2(-12, 215)
+sprite_frames = SubResource("SpriteFrames_2i5c7")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.37596336
+flip_h = true
+
+[node name="Username" type="Label" parent="Player2" unique_id=1108822045]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 98.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+text = "Other"
+label_settings = SubResource("LabelSettings_w6s6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChatLabel" type="Label" parent="Player2" unique_id=324891136 node_paths=PackedStringArray("chat_anim")]
+visible = false
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = -28.0
+offset_right = 191.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+text = "Chat message..."
+label_settings = SubResource("LabelSettings_w6s6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_tlff8")
+chat_anim = NodePath("ChatAnimation")
+
+[node name="ChatAnimation" type="AnimationPlayer" parent="Player2/ChatLabel" unique_id=761511181]
+libraries/ = SubResource("AnimationLibrary_oc1ot")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1300817379]
 unique_name_in_owner = true
 position = Vector2(0, 210)
@@ -10814,3 +10894,6 @@ limit_bottom = 286
 limit_smoothed = true
 position_smoothing_speed = 10.0
 script = ExtResource("5_1pu4b")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1521967571]
+environment = SubResource("Environment_tlff8")
