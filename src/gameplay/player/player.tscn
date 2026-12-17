@@ -922,3 +922,4 @@ debug_color = Color(0, 0.6, 0, 0.41960785)
 [node name="ChatSFX" type="AudioStreamPlayer2D" parent="." unique_id=884397403]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_nem4e")
+max_distance = 200.0
