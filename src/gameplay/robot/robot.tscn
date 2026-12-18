@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bq1ydjxt1grjj" path="res://src/gameplay/robot/robot.gd" id="1_8bat8"]
 [ext_resource type="Texture2D" uid="uid://2vgg0phdvirl" path="res://assets/textures/robot_sheet.png" id="1_rgdm4"]
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="3_x708w"]
+[ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="4_5n1iy"]
+[ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="5_5n1iy"]
+[ext_resource type="PackedScene" uid="uid://blq0ogqqhthd0" path="res://src/gameplay/robot/taiyaki.tscn" id="6_fidu3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tckp8"]
 atlas = ExtResource("1_rgdm4")
@@ -442,16 +446,405 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgdm4"]
 
+[sub_resource type="Animation" id="Animation_fidu3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Taiyaki:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Taiyaki:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Taiyaki/Eye:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Taiyaki/Eye:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8bat8"]
+resource_name = "death_sequence"
+length = 26.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChatLabel")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["NOOO! You have defeated me..."],
+"method": &"display"
+}, {
+"args": ["Oh well, I'm dead now!"],
+"method": &"display"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"death"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Taiyaki:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10.9, 26),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Taiyaki:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(10.9, 11.099999),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Taiyaki/ChatLabel")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(11.9, 16.6, 19.966667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["alr, thanks for saving me!"],
+"method": &"display"
+}, {
+"args": ["well, i gotta go do fishy things now..."],
+"method": &"display"
+}, {
+"args": ["cya..."],
+"method": &"display"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Taiyaki/Eye:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 22.01466, 22.74348),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Taiyaki/Eye:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 23.066668, 25),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(100, 100)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(25.466667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_show_thanks"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q3ws2"]
+_data = {
+&"RESET": SubResource("Animation_fidu3"),
+&"death_sequence": SubResource("Animation_8bat8")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_fidu3"]
+font = ExtResource("3_x708w")
+font_size = 32
+font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(2, 0)
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(0, 2)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/offset = Vector2(2, 2)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(-2, 2)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-2, -2)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(0, -2)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_nem4e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xdbtd"]
+resource_name = "chat"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 4.9, 5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_en18r"]
+resource_name = "chat_begin"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hmrcn"]
+resource_name = "chat_type"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999905),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0789683, 0.099999905),
+"transitions": PackedFloat32Array(2, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.365), Vector2(1.1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d7wpe"]
+_data = {
+&"RESET": SubResource("Animation_nem4e"),
+&"chat": SubResource("Animation_xdbtd"),
+&"chat_begin": SubResource("Animation_en18r"),
+&"chat_end": SubResource("Animation_hmrcn")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fidu3"]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("5_5n1iy")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fidu3"]
+properties/0/path = NodePath(".:dead")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:health")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:shield")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="Robot" type="CharacterBody2D" unique_id=1859974744]
 script = ExtResource("1_8bat8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151722158]
+unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_x708w")
-animation = &"flash"
+animation = &"idle"
 autoplay = "idle"
-frame = 7
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651008554]
+unique_name_in_owner = true
 position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_rgdm4")
+
+[node name="DeathSequence" type="AnimationPlayer" parent="." unique_id=213710647]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_q3ws2")
+
+[node name="ChatLabel" type="Label" parent="." unique_id=1051209396 node_paths=PackedStringArray("chat_anim", "talk_sfx")]
+visible = false
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -39.0
+offset_right = 762.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+text = "Chat message..."
+label_settings = SubResource("LabelSettings_fidu3")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_5n1iy")
+chat_anim = NodePath("ChatAnimation")
+talk_sfx = NodePath("../TalkSFX")
+speed = 0.1
+
+[node name="ChatAnimation" type="AnimationPlayer" parent="ChatLabel" unique_id=377029795]
+libraries/ = SubResource("AnimationLibrary_d7wpe")
+
+[node name="TalkSFX" type="AudioStreamPlayer2D" parent="." unique_id=474694992]
+stream = SubResource("AudioStreamRandomizer_fidu3")
+pitch_scale = 0.5
+
+[node name="Taiyaki" parent="." unique_id=407648024 instance=ExtResource("6_fidu3")]
+visible = false
+position = Vector2(0, -6)
+
+[node name="DataSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1949934367]
+replication_config = SubResource("SceneReplicationConfig_fidu3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1167048287]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Taiyaki"]

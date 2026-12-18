@@ -237,7 +237,7 @@ stretch_margin_bottom = 8
 texture_progress = ExtResource("4_r2cn7")
 tint_progress = Color(0.24820001, 0.187, 0.34, 1)
 
-[node name="BossShield" type="TextureProgressBar" parent="BossBarUnder" unique_id=1183986971]
+[node name="BossBarShield" type="TextureProgressBar" parent="BossBarUnder" unique_id=1183986971]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 30)
 layout_mode = 1

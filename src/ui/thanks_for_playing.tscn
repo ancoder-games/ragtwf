@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dbjrmmebkbdoq"]
+
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="1_ackks"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4yum"]
+font = ExtResource("1_ackks")
+font_size = 96
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="ThanksForPlaying" type="Control" unique_id=2126391489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1584244496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Background" unique_id=1419783269]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -42.0
+offset_right = 450.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Thank you for playing!"
+label_settings = SubResource("LabelSettings_g4yum")

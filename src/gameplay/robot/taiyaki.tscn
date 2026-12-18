@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://blq0ogqqhthd0"]
+
+[ext_resource type="Texture2D" uid="uid://dxwg6f27yw4ep" path="res://assets/textures/vecteezy_japanese-taiyaki-fish-shaped-waffle-pancake-pixel-art-food_80879699.png" id="1_533au"]
+[ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="2_wc3pp"]
+[ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="3_bb3fj"]
+[ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="4_bb3fj"]
+[ext_resource type="Texture2D" uid="uid://xd5vdvwdcvhv" path="res://assets/textures/eye.png" id="5_ixidb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ixidb"]
+font = ExtResource("2_wc3pp")
+font_size = 32
+font_color = Color(0.11372549, 0.13333334, 0.20784314, 1)
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(2, 0)
+stacked_shadow_0/color = Color(1, 1, 1, 1)
+stacked_shadow_1/offset = Vector2(0, 2)
+stacked_shadow_1/color = Color(1, 1, 1, 1)
+stacked_shadow_2/offset = Vector2(2, 2)
+stacked_shadow_2/color = Color(1, 1, 1, 1)
+stacked_shadow_3/offset = Vector2(-2, 2)
+stacked_shadow_3/color = Color(1, 1, 1, 1)
+stacked_shadow_4/offset = Vector2(-2, -2)
+stacked_shadow_4/color = Color(1, 1, 1, 1)
+stacked_shadow_5/offset = Vector2(0, -2)
+stacked_shadow_5/color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_nem4e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xdbtd"]
+resource_name = "chat"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 4.9, 5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_en18r"]
+resource_name = "chat_begin"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hmrcn"]
+resource_name = "chat_type"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999905),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0789683, 0.099999905),
+"transitions": PackedFloat32Array(2, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.365), Vector2(1.1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_il62k"]
+_data = {
+&"RESET": SubResource("Animation_nem4e"),
+&"chat": SubResource("Animation_xdbtd"),
+&"chat_begin": SubResource("Animation_en18r"),
+&"chat_end": SubResource("Animation_hmrcn")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ixidb"]
+random_pitch = 1.122462
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("4_bb3fj")
+
+[node name="Taiyaki" type="Node2D" unique_id=407648024]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681655363]
+texture = ExtResource("1_533au")
+
+[node name="ChatLabel" type="Label" parent="." unique_id=1151113751 node_paths=PackedStringArray("chat_anim", "talk_sfx")]
+visible = false
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -24.0
+offset_right = 762.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+text = "Chat message..."
+label_settings = SubResource("LabelSettings_ixidb")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_bb3fj")
+chat_anim = NodePath("ChatAnimation")
+talk_sfx = NodePath("../TalkSFX")
+
+[node name="ChatAnimation" type="AnimationPlayer" parent="ChatLabel" unique_id=1604680529]
+libraries/ = SubResource("AnimationLibrary_il62k")
+
+[node name="TalkSFX" type="AudioStreamPlayer2D" parent="." unique_id=154615110]
+stream = SubResource("AudioStreamRandomizer_ixidb")
+pitch_scale = 1.5
+
+[node name="Eye" type="Sprite2D" parent="." unique_id=1652507354]
+modulate = Color(1, 1, 1, 0)
+z_index = 100
+position = Vector2(-8, -2)
+texture = ExtResource("5_ixidb")

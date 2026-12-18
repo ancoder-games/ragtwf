@@ -5,6 +5,7 @@ extends Node
 @onready var connection_failed: Control = %ConnectionFailed
 @onready var hud: HUD = %HUD
 @onready var save_timer: Timer = %SaveTimer
+@onready var thanks_anim: AnimationPlayer = %ThanksAnim
 
 @onready var arena_area: Area2D = %ArenaArea
 
@@ -30,12 +31,14 @@ func _ready() -> void:
 			await connecting.appear()
 		else:
 			connecting.show()
-			
+
 		character_create.hide()
 		Network.start_client(_get_server_url())
 
 	arena_area.body_entered.connect(_on_arena_entered)
 	arena_area.body_exited.connect(_on_arena_exited)
+
+	Global.show_thanks.connect(thanks_anim.play.bind("show"))
 
 func _get_server_url() -> String:
 	const RELEASE_URL: String = "wss://:%d" % Network.PORT

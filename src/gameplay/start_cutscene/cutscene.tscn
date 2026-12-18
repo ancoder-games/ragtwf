@@ -10506,13 +10506,13 @@ tracks/1/keys = {
 "args": ["Help!!!"],
 "method": &"display"
 }, {
-"args": ["Some evil mech robot thing..."],
+"args": ["Some evil robot stone golem thing..."],
 "method": &"display"
 }, {
 "args": ["STOLE the giant taiyaki!"],
 "method": &"display"
 }, {
-"args": ["Yeah, shut up."],
+"args": ["..."],
 "method": &"display"
 }, {
 "args": ["That's the end of the tutorial!"],
@@ -11337,7 +11337,7 @@ animations = [{
 [sub_resource type="Environment" id="Environment_tlff8"]
 background_mode = 3
 glow_enabled = true
-glow_bloom = 0.05
+glow_bloom = 0.15
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_contrast = 0.9
@@ -11979,6 +11979,7 @@ script = ExtResource("5_1pu4b")
 environment = SubResource("Environment_tlff8")
 
 [node name="Robot" type="AnimatedSprite2D" parent="." unique_id=163049229]
+position = Vector2(-17, 0)
 sprite_frames = SubResource("SpriteFrames_oc1ot")
 animation = &"idle"
 autoplay = "idle"
@@ -12017,5 +12018,5 @@ stream = SubResource("AudioStreamRandomizer_tlff8")
 pitch_scale = 0.5
 
 [node name="VecteezyJapaneseTaiyakiFishShapedWafflePancakePixelArtFood80879699" type="Sprite2D" parent="." unique_id=1621005135]
-position = Vector2(42, 0)
+position = Vector2(25, 0)
 texture = ExtResource("15_jgohe")

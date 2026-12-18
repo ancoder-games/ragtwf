@@ -41,7 +41,6 @@ func _load_client() -> void:
 	if res != null:
 		client_save = res
 		fresh_save = false
-		print(res.username)
 		Log.info("Loaded previous save file as [CLIENT]. Playing as %s" % client_save.username)
 	else:
 		Log.info("Fresh save file as [CLIENT]")
