@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Robot
 
+# should make this a state but too late for that now
 @export var dead: bool = false:
 	set(value):
 		dead = value; _on_dead_state_change()
@@ -122,7 +123,7 @@ func _state_entered_defensive() -> void:
 	await anim.animation_finished
 
 	shield_gen_sfx.play()
-	
+
 	if is_multiplayer_authority():
 		shield = int(float(MAX_HEALTH) / 2)
 		shield_activated = true
@@ -135,6 +136,7 @@ func _state_entered_defensive() -> void:
 	_switch_state_if(State.DEFENSIVE, State.IDLE)
 
 func _switch_state(new: State) -> void:
+	if dead: return
 	if is_multiplayer_authority(): state = new
 
 func _switch_state_if(state_is: State, new: State) -> void:

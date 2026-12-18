@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cqx22trkawobn" path="res://assets/textures/rounded_square.png" id="3_snmo6"]
 [ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="4_i4jpw"]
 [ext_resource type="Texture2D" uid="uid://cod5vrovkfdst" path="res://assets/textures/rounded_square_dark_border.png" id="4_r2cn7"]
+[ext_resource type="AudioStream" uid="uid://dr0bpaghlr2su" path="res://assets/bgm/moodmode-that-8-bit-music-322062.mp3" id="6_0isw4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4rn03"]
 texture = ExtResource("3_snmo6")
@@ -62,10 +63,34 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%BossBarUnder/../BossMusic:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-60.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%BossBarUnder/../BossMusic:stream_paused")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_yy3iv"]
 resource_name = "appear"
-length = 0.39999999999999997
+length = 1.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -90,10 +115,34 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%BossBarUnder/../BossMusic:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-60.0, -25.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%BossBarUnder/../BossMusic:stream_paused")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_751uk"]
 resource_name = "disappear"
-length = 0.39999999999999997
+length = 4.3999999999999995
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -117,6 +166,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%BossBarUnder/../BossMusic:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-25.0, -60.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%BossBarUnder/../BossMusic:stream_paused")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w067o"]
@@ -147,7 +220,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_r2cn7"]
 resource_name = "water_out"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -435,3 +508,10 @@ grow_vertical = 2
 text = "HP"
 label_settings = SubResource("LabelSettings_r2cn7")
 horizontal_alignment = 1
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=420519757]
+unique_name_in_owner = true
+stream = ExtResource("6_0isw4")
+volume_db = -60.0
+autoplay = true
+parameters/looping = true

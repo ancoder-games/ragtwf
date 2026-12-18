@@ -13,6 +13,8 @@ class_name HUD
 @onready var boss_bar_over: TextureProgressBar = %BossBarOver
 @onready var boss_bar_shield: TextureProgressBar = %BossBarShield
 
+@onready var boss_music: AudioStreamPlayer = %BossMusic
+
 func _ready() -> void:
 	chat_box.text_submitted.connect(_on_chat)
 
@@ -108,3 +110,8 @@ func _process(delta: float) -> void:
 			boss_bar_under.value = health
 
 			boss_bar_shield.value = shield
+
+	if (Global.robot != null and Global.robot.dead) or Global.local_player == null:
+		boss_music.stop()
+	elif (Global.robot != null and not Global.robot.dead) and Global.local_player != null and not boss_music.playing:
+		boss_music.play()
