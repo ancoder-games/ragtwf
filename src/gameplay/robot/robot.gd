@@ -6,7 +6,7 @@ class_name Robot
 	set(value):
 		dead = value; _on_dead_state_change()
 
-const MAX_HEALTH: int = 23550 * 3
+const MAX_HEALTH: int = 23550 * 4
 # const MAX_HEALTH: int = 100
 
 @export var health: int = MAX_HEALTH:

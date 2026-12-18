@@ -41,7 +41,7 @@ func _ready() -> void:
 	Global.show_thanks.connect(thanks_anim.play.bind("show"))
 
 func _get_server_url() -> String:
-	const RELEASE_URL: String = "wss://ragtwf.ancoder.net:%d" % Network.PORT
+	const RELEASE_URL: String = "wss://ragtwf.ancoder.net"
 	const DEBUG_URL: String = "ws://localhost:%d" % Network.PORT
 	return RELEASE_URL if not OS.is_debug_build() else DEBUG_URL
 

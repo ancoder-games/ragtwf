@@ -1,4 +1,4 @@
-Made in 3 days by me (except for the art; i suck at art)
+Made in 3 days by me (except for the art; i suck at art) no ai used
 
 Credits:
 - Taiyaki pixel art (fish)[https://www.vecteezy.com/png/80879699-japanese-taiyaki-fish-shaped-waffle-pancake-pixel-art-food-element]
