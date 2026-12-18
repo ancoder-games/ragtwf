@@ -99,8 +99,24 @@ func _switch_state_if(state_is: State, new: State) -> void:
 	if not state == state_is: return
 	if is_multiplayer_authority(): _switch_state(new)
 
+func _save() -> void:
+	Saves.server_save.boss_position = position
+	Saves.server_save.boss_health = health
+	Saves.server_save.boss_shield = shield
+	Saves.server_save.boss_death = dead
+	Saves.server_save.boss_shield_activated = shield_activated
+
 func _ready() -> void:
+	Saves.before_save_server.connect(_save)
+	
 	Global.robot = self
+
+	if is_multiplayer_authority():
+		position = Saves.server_save.boss_position
+		health = Saves.server_save.boss_health
+		shield = Saves.server_save.boss_shield
+		dead = Saves.server_save.boss_death
+		shield_activated = Saves.server_save.boss_shield_activated
 
 	_state_changed(state, state)
 
