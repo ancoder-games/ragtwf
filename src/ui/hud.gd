@@ -91,15 +91,15 @@ func _process(delta: float) -> void:
 		var shield: float = (float(Global.robot.shield) / Global.robot.MAX_HEALTH) * 100
 
 		if boss_bar_over.value < health:
-			boss_bar_over.value = snap(lerpf(boss_bar_over.value, health, 2.0 * delta), health, 0.01)
+			boss_bar_over.value = snap(lerpf(boss_bar_over.value, health, 3.0 * delta), health, 0.01)
 		else:
 			boss_bar_over.value = health
 
 		# if boss_bar_under.value < health:
 		#     boss_bar_under.value = health
 		# else:
-		boss_bar_under.value = snap(lerpf(boss_bar_under.value, health, 2.0 * delta), health, 0.01)
-		boss_bar_shield.value = snap(lerpf(boss_bar_shield.value, shield, 2.0 * delta), shield, 0.01)
+		boss_bar_under.value = snap(lerpf(boss_bar_under.value, health, 3.0 * delta), health, 0.01)
+		boss_bar_shield.value = snap(lerpf(boss_bar_shield.value, shield, 3.0 * delta), shield, 0.01)
 
 		if Global.robot.skip_bar_animation: # Snap values once and skip animations
 			Global.robot.skip_bar_animation = false

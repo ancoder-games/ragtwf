@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://cdcgbch57q34e"]
 
 [ext_resource type="Script" uid="uid://bq1ydjxt1grjj" path="res://src/gameplay/robot/robot.gd" id="1_8bat8"]
+[ext_resource type="Shader" uid="uid://cpjeudoihao72" path="res://src/shaders/flash.gdshader" id="1_d7wpe"]
 [ext_resource type="Texture2D" uid="uid://2vgg0phdvirl" path="res://assets/textures/robot_sheet.png" id="1_rgdm4"]
 [ext_resource type="FontFile" uid="uid://bfwh4osjwhbld" path="res://assets/fonts/BoldPixels.ttf" id="3_x708w"]
 [ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="4_5n1iy"]
 [ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="5_5n1iy"]
 [ext_resource type="PackedScene" uid="uid://blq0ogqqhthd0" path="res://src/gameplay/robot/taiyaki.tscn" id="6_fidu3"]
+[ext_resource type="AudioStream" uid="uid://8kbfytqessjb" path="res://assets/sfx/StoneCollapse2.wav" id="8_mm5oo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fidu3"]
+size = Vector2(68, 68)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7wpe"]
+shader = ExtResource("1_d7wpe")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyvd5"]
+shader = ExtResource("1_d7wpe")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tckp8"]
 atlas = ExtResource("1_rgdm4")
@@ -122,6 +133,38 @@ region = Rect2(600, 300, 100, 100)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q6sdx"]
 atlas = ExtResource("1_rgdm4")
 region = Rect2(700, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijhwx"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(700, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgbhq"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(600, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u65aw"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(500, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmur2"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(400, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vagou"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(300, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibllu"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(200, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsmwk"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(100, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kym6"]
+atlas = ExtResource("1_rgdm4")
+region = Rect2(0, 300, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rgdm4"]
 atlas = ExtResource("1_rgdm4")
@@ -336,8 +379,37 @@ animations = [{
 "texture": SubResource("AtlasTexture_q6sdx")
 }],
 "loop": 0,
-"name": &"defensive",
-"speed": 6.0
+"name": &"defensive_begin",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijhwx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgbhq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u65aw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmur2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vagou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibllu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsmwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kym6")
+}],
+"loop": 0,
+"name": &"defensive_end",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -444,7 +516,109 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="Animation" id="Animation_mm5oo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:instance_shader_parameters/value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d7wpe"]
+resource_name = "teleport_sequence"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:instance_shader_parameters/value")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000005),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.999999977648]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.28880545, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 0.278), Vector2(1, 1e-05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mm5oo"]
+_data = {
+&"RESET": SubResource("Animation_mm5oo"),
+&"teleport_sequence": SubResource("Animation_d7wpe")
+}
+
+[sub_resource type="Animation" id="Animation_ptxu2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:instance_shader_parameters/value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rlora"]
+resource_name = "flash"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:instance_shader_parameters/value")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.249999994412, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ptxu2"]
+_data = {
+&"RESET": SubResource("Animation_ptxu2"),
+&"flash": SubResource("Animation_rlora")
+}
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgdm4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d7wpe"]
+radius = 7.0
+height = 34.0
 
 [sub_resource type="Animation" id="Animation_fidu3"]
 length = 0.001
@@ -475,7 +649,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:animation")
+tracks/2/path = NodePath("HitFlash/AnimatedSprite2D:animation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -508,6 +682,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathSFX:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_8bat8"]
 resource_name = "death_sequence"
@@ -532,7 +718,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/path = NodePath("HitFlash/AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -622,6 +808,18 @@ tracks/7/keys = {
 "args": [],
 "method": &"_show_thanks"
 }]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("DeathSFX:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(9.626838),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_q3ws2"]
@@ -779,24 +977,70 @@ properties/0/spawn = true
 properties/0/replication_mode = 2
 properties/1/path = NodePath(".:health")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 properties/2/path = NodePath(".:shield")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:state")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("HitFlash/AnimatedSprite2D:flip_h")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_d7wpe"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [node name="Robot" type="CharacterBody2D" unique_id=1859974744]
 script = ExtResource("1_8bat8")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151722158]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=211529929]
 unique_name_in_owner = true
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=627557396]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fidu3")
+debug_color = Color(0.7, 0, 0, 0.41960785)
+
+[node name="HitFlash" type="CanvasGroup" parent="." unique_id=2032314147]
+material = SubResource("ShaderMaterial_d7wpe")
+instance_shader_parameters/color = Color(1, 0, 0, 1)
+instance_shader_parameters/value = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HitFlash" unique_id=151722158]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_vyvd5")
+instance_shader_parameters/color = Color(1, 1, 1, 1)
+instance_shader_parameters/value = 0.0
 sprite_frames = SubResource("SpriteFrames_x708w")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="TeleportSequence" type="AnimationPlayer" parent="HitFlash/AnimatedSprite2D" unique_id=144683136]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_mm5oo")
+
+[node name="HitFlash" type="AnimationPlayer" parent="HitFlash" unique_id=1060387763]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_ptxu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=651008554]
 unique_name_in_owner = true
 position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_rgdm4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2057117369]
+unique_name_in_owner = true
+position = Vector2(16, -1)
+shape = SubResource("CapsuleShape2D_d7wpe")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1857104501]
+unique_name_in_owner = true
+position = Vector2(-16, -1)
+shape = SubResource("CapsuleShape2D_d7wpe")
 
 [node name="DeathSequence" type="AnimationPlayer" parent="." unique_id=213710647]
 unique_name_in_owner = true
@@ -842,9 +1086,12 @@ position = Vector2(0, -6)
 [node name="DataSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1949934367]
 replication_config = SubResource("SceneReplicationConfig_fidu3")
 
-[node name="Timer" type="Timer" parent="." unique_id=1167048287]
-autostart = true
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=101270844]
+replication_config = SubResource("SceneReplicationConfig_d7wpe")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="TeleportSequence" type="AnimationPlayer" parent="." unique_id=215211834]
+
+[node name="DeathSFX" type="AudioStreamPlayer2D" parent="." unique_id=1302883155]
+stream = ExtResource("8_mm5oo")
 
 [editable path="Taiyaki"]

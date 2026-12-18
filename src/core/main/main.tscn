@@ -10544,3 +10544,9 @@ environment = SubResource("Environment_ijhwt")
 
 [node name="SaveTimer" type="Timer" parent="." unique_id=1888928313]
 unique_name_in_owner = true
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1043240869]
+position = Vector2(-175, -82)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1445518667]
+position = Vector2(175, 93)

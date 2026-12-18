@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://epkpdxe0ev2k" path="res://src/core/networking/transform_synchronizer.gd" id="9_rdc6l"]
 [ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="12_hmrcn"]
 [ext_resource type="AudioStream" uid="uid://1e8toc1vg74q" path="res://assets/sfx/footsteps/Mutant1.wav" id="13_wdigr"]
+[ext_resource type="AudioStream" uid="uid://dfxwjnv5knfk0" path="res://assets/sfx/BubblingPotion.wav" id="13_ymqj1"]
+[ext_resource type="AudioStream" uid="uid://bkdqha8g80o87" path="res://assets/sfx/WetSplat46.wav" id="14_7c3x0"]
 [ext_resource type="AudioStream" uid="uid://bt1d7t3cnmov2" path="res://assets/sfx/footsteps/Mutant2.wav" id="14_ymqj1"]
 [ext_resource type="AudioStream" uid="uid://cqqrbna81f14t" path="res://assets/sfx/footsteps/Mutant3.wav" id="15_7c3x0"]
 [ext_resource type="AudioStream" uid="uid://dxgu746qtq8ut" path="res://assets/sfx/footsteps/Mutant4.wav" id="16_trpe4"]
@@ -807,6 +809,18 @@ random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("12_hmrcn")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wdigr"]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("13_ymqj1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_101dw"]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("14_7c3x0")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hmrcn"]
 random_pitch = 1.2599211
 streams_count = 5
@@ -936,6 +950,20 @@ debug_color = Color(0, 0.6, 0, 0.41960785)
 [node name="ChatSFX" type="AudioStreamPlayer2D" parent="." unique_id=884397403]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_nem4e")
+max_distance = 300.0
+
+[node name="RefillSFX" type="AudioStreamPlayer2D" parent="." unique_id=18082583]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_wdigr")
+volume_db = -2.0
+pitch_scale = 0.9
+max_distance = 300.0
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="." unique_id=913170776]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_101dw")
+volume_db = -10.0
+pitch_scale = 0.9
 max_distance = 300.0
 
 [node name="StepSFX" type="AudioStreamPlayer2D" parent="." unique_id=1392250935]

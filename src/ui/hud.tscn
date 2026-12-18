@@ -22,6 +22,19 @@ font_size = 48
 [sub_resource type="LabelSettings" id="LabelSettings_vbpn1"]
 font = ExtResource("4_i4jpw")
 font_size = 64
+stacked_shadow_count = 6
+stacked_shadow_0/offset = Vector2(0, 4)
+stacked_shadow_0/color = Color(0.2, 0.2, 0.2, 1)
+stacked_shadow_1/offset = Vector2(4, 4)
+stacked_shadow_1/color = Color(0.2, 0.2, 0.2, 1)
+stacked_shadow_2/offset = Vector2(-4, 0)
+stacked_shadow_2/color = Color(0.2, 0.2, 0.2, 1)
+stacked_shadow_3/offset = Vector2(0, -4)
+stacked_shadow_3/color = Color(0.2, 0.2, 0.2, 1)
+stacked_shadow_4/offset = Vector2(-4, -4)
+stacked_shadow_4/color = Color(0.2, 0.2, 0.2, 1)
+stacked_shadow_5/offset = Vector2(4, -4)
+stacked_shadow_5/color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="Animation" id="Animation_vbpn1"]
 length = 0.001
@@ -205,7 +218,7 @@ offset_bottom = 70.0
 grow_horizontal = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
-step = 0.01
+step = 0.0
 value = 100.0
 nine_patch_stretch = true
 stretch_margin_left = 8
@@ -215,7 +228,7 @@ stretch_margin_bottom = 8
 texture_under = ExtResource("4_r2cn7")
 texture_progress = ExtResource("4_r2cn7")
 tint_under = Color(0.2, 0.2, 0.2, 1)
-tint_progress = Color(0.108375, 0.0825, 0.15, 1)
+tint_progress = Color(0.43, 0.14189999, 0.14670159, 1)
 
 [node name="BossBarOver" type="TextureProgressBar" parent="BossBarUnder" unique_id=1661602542]
 unique_name_in_owner = true
@@ -227,7 +240,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
-step = 0.01
+step = 0.0
 value = 100.0
 nine_patch_stretch = true
 stretch_margin_left = 8
@@ -235,7 +248,7 @@ stretch_margin_top = 8
 stretch_margin_right = 8
 stretch_margin_bottom = 8
 texture_progress = ExtResource("4_r2cn7")
-tint_progress = Color(0.24820001, 0.187, 0.34, 1)
+tint_progress = Color(0.49019608, 0.4392157, 0.44313726, 1)
 
 [node name="BossBarShield" type="TextureProgressBar" parent="BossBarUnder" unique_id=1183986971]
 unique_name_in_owner = true
@@ -247,7 +260,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
-step = 0.01
+step = 0.0
 nine_patch_stretch = true
 stretch_margin_left = 8
 stretch_margin_top = 8
@@ -280,9 +293,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -177.0
-offset_top = 25.0
+offset_top = 29.0
 offset_right = 177.0
-offset_bottom = 81.0
+offset_bottom = 85.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Evil Golem"

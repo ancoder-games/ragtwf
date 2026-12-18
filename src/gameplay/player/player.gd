@@ -26,6 +26,8 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var interact_area: Area2D = %InteractArea
 @onready var chat_sfx: AudioStreamPlayer2D = %ChatSFX
 @onready var step_sfx: AudioStreamPlayer2D = %StepSFX
+@onready var refill_sfx: AudioStreamPlayer2D = %RefillSFX
+@onready var attack_sfx: AudioStreamPlayer2D = %AttackSFX
 
 var chat_queue: Array[String] = []
 var chat_tween: Tween
@@ -160,6 +162,7 @@ func _sit() -> void:
 @rpc("authority", "call_local", "reliable")
 func _refill() -> void:
 	hand_anim.play("attack", -1.0, true)
+	refill_sfx.play()
 
 @rpc("authority", "call_local", "reliable")
 func _hurt() -> void:
@@ -171,10 +174,13 @@ func _attack() -> void:
 	if is_multiplayer_authority():
 		if hand_anim.animation != &"attack":
 			hand_anim.play("attack")
+			attack_sfx.play()
 			await get_tree().create_timer(0.3).timeout
 			water -= 10
 	else:
-		hand_anim.play("attack")
+		if hand_anim.animation != &"attack":
+			hand_anim.play("attack")
+			attack_sfx.play()
 
 @rpc("any_peer", "call_remote", "reliable")
 func _revive() -> void:
