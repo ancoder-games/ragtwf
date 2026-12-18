@@ -4,6 +4,8 @@ const PORT: int = 54321
 
 var peer: WebSocketMultiplayerPeer
 
+signal network_error
+
 func _ready() -> void:
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
@@ -25,7 +27,7 @@ func start_client(server_url: String) -> Error:
 	var err: Error = peer.create_client(server_url)
 	Log.info("[Network] Client start %s!" % error_string(err))
 	if err != OK:
-		multiplayer.connection_failed.emit()
+		network_error.emit()
 		return err
 
 	multiplayer.multiplayer_peer = peer
@@ -35,6 +37,8 @@ func start_client(server_url: String) -> Error:
 
 func _on_connection_failed() -> void:
 	Log.info("[Network] Client connection failed!")
+	network_error.emit()
 
 func _on_server_disconnected() -> void:
 	Log.info("[Network] Client disconnected from server!")
+	network_error.emit()

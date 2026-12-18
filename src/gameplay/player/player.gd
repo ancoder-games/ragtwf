@@ -28,6 +28,7 @@ const PLAYER_SCENE: PackedScene = preload("uid://c8dcd0qqmulc2")
 @onready var step_sfx: AudioStreamPlayer2D = %StepSFX
 @onready var refill_sfx: AudioStreamPlayer2D = %RefillSFX
 @onready var attack_sfx: AudioStreamPlayer2D = %AttackSFX
+@onready var hit_sfx: AudioStreamPlayer2D = %HurtSFX
 
 var chat_queue: Array[String] = []
 var chat_tween: Tween
@@ -98,6 +99,7 @@ func _physics_process(_delta: float) -> void:
 ## Not synchronized
 func _on_health_change(new: int) -> void:
 	if new == health: return
+	if hud_snap_animations: return
 	if new <= 0: # died
 		_died.rpc()
 		camera.screen_shake(10, 0.05)
@@ -142,6 +144,7 @@ func _interact() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _died(skip_anim: bool = false) -> void:
+	_hurt()
 	anim.play("death", 1.0, skip_anim)
 	hand_anim.play("death", 1.0, skip_anim)
 
@@ -168,6 +171,7 @@ func _refill() -> void:
 func _hurt() -> void:
 	anim.play("damage")
 	hand_anim.play("damage")
+	hit_sfx.play()
 
 @rpc("authority", "call_local", "reliable")
 func _attack() -> void:
@@ -209,6 +213,13 @@ func _play_animation(anim_name: StringName, custom_speed: float = 1.0) -> void:
 		hand_anim.play(anim_name, custom_speed)
 	else:
 		hand_anim.play("none")
+
+@rpc("any_peer", "call_remote", "reliable")
+func damage(amount: int) -> void:
+	if not is_multiplayer_authority(): return
+	if multiplayer.get_remote_sender_id() != MultiplayerPeer.TARGET_PEER_SERVER: return
+
+	health -= amount
 
 func _display_chat(text: String) -> void:
 	if chat_tween and chat_tween.is_valid():

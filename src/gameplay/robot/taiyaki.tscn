@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://sh75ebemshxr" path="res://src/gameplay/start_cutscene/chat_label.gd" id="3_bb3fj"]
 [ext_resource type="AudioStream" uid="uid://opefn8pg8fvr" path="res://assets/sfx/talk.wav" id="4_bb3fj"]
 [ext_resource type="Texture2D" uid="uid://xd5vdvwdcvhv" path="res://assets/textures/eye.png" id="5_ixidb"]
+[ext_resource type="AudioStream" uid="uid://beicym4i4af7b" path="res://assets/sfx/Dodge1.wav" id="6_il62k"]
+[ext_resource type="AudioStream" uid="uid://csfy7uf20q3bi" path="res://assets/sfx/Angelic3.wav" id="7_o4t2l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ixidb"]
 font = ExtResource("2_wc3pp")
@@ -191,3 +193,11 @@ modulate = Color(1, 1, 1, 0)
 z_index = 100
 position = Vector2(-8, -2)
 texture = ExtResource("5_ixidb")
+
+[node name="AppearSFX" type="AudioStreamPlayer2D" parent="." unique_id=1969923227]
+stream = ExtResource("6_il62k")
+volume_db = 5.0
+
+[node name="AbsorbSFX" type="AudioStreamPlayer2D" parent="." unique_id=1048950217]
+stream = ExtResource("7_o4t2l")
+volume_db = 5.0

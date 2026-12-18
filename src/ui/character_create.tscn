@@ -88,7 +88,6 @@ grow_vertical = 2
 theme = ExtResource("1_c5o5d")
 script = ExtResource("2_rhm5y")
 cutscene_player = ExtResource("3_r02jq")
-show_cutscene = false
 
 [node name="CutsceneContainer" type="Control" parent="." unique_id=473051358]
 unique_name_in_owner = true

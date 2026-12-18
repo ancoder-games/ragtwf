@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://bkdqha8g80o87" path="res://assets/sfx/WetSplat46.wav" id="14_7c3x0"]
 [ext_resource type="AudioStream" uid="uid://bt1d7t3cnmov2" path="res://assets/sfx/footsteps/Mutant2.wav" id="14_ymqj1"]
 [ext_resource type="AudioStream" uid="uid://cqqrbna81f14t" path="res://assets/sfx/footsteps/Mutant3.wav" id="15_7c3x0"]
+[ext_resource type="AudioStream" uid="uid://dqb7eo1a2krwc" path="res://assets/sfx/Hit15.wav" id="15_trpe4"]
 [ext_resource type="AudioStream" uid="uid://dxgu746qtq8ut" path="res://assets/sfx/footsteps/Mutant4.wav" id="16_trpe4"]
 [ext_resource type="AudioStream" uid="uid://ccu8nkp3iheh7" path="res://assets/sfx/footsteps/Mutant.wav" id="17_mdkad"]
 
@@ -821,6 +822,12 @@ random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("14_7c3x0")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_trpe4"]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("15_trpe4")
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hmrcn"]
 random_pitch = 1.2599211
 streams_count = 5
@@ -964,6 +971,13 @@ unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_101dw")
 volume_db = -10.0
 pitch_scale = 0.9
+max_distance = 300.0
+
+[node name="HurtSFX" type="AudioStreamPlayer2D" parent="." unique_id=478419306]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_trpe4")
+volume_db = -10.0
+pitch_scale = 0.8
 max_distance = 300.0
 
 [node name="StepSFX" type="AudioStreamPlayer2D" parent="." unique_id=1392250935]

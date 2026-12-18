@@ -5,17 +5,20 @@ class_name Robot
 	set(value):
 		dead = value; _on_dead_state_change()
 
-const MAX_HEALTH: int = 23550 * 2
+const MAX_HEALTH: int = 23550 * 3
 # const MAX_HEALTH: int = 100
 
 @export var health: int = MAX_HEALTH:
 	set(value):
 		if value == health: return
-		_on_health_change(value)
+		_on_health_change(clampi(value, 0, MAX_HEALTH))
 		health = clampi(value, 0, MAX_HEALTH)
 
 @export var shield: int = 0:
-	set(value): shield = clamp(value, 0, MAX_HEALTH);
+	set(value):
+		if value == shield: return
+		_on_shield_change(clampi(value, 0, MAX_HEALTH))
+		shield = clampi(value, 0, MAX_HEALTH);
 
 @export var state: State = State.IDLE:
 	set(value):
@@ -30,7 +33,12 @@ const MAX_HEALTH: int = 23550 * 2
 @onready var death_sequence: AnimationPlayer = %DeathSequence
 @onready var teleport_sequence: AnimationPlayer = %TeleportSequence
 @onready var hit_flash: AnimationPlayer = %HitFlash
+@onready var hurt_sfx: AudioStreamPlayer2D = %HurtSFX
+@onready var shield_sfx: AudioStreamPlayer2D = %ShieldSFX
+@onready var shield_gen_sfx: AudioStreamPlayer2D = %ShieldGenSFX
+@onready var attack_sfx: AudioStreamPlayer2D = %AttackSFX
 @onready var hurtbox: Area2D = %Hurtbox
+@onready var hitbox: Area2D = %Hitbox
 
 var played_dead_animation: bool = false
 var skip_bar_animation: bool = true
@@ -39,8 +47,13 @@ var shield_activated: bool = false
 enum State {
 	DEFENSIVE,
 	IDLE,
-	TELEPORT
+	TELEPORT,
+	ATTACK1
 }
+
+var boss_intensity: float:
+	get():
+		return 1.0 - (float(health) / MAX_HEALTH)
 
 func _state_changed(new: State, old: State) -> void:
 	if dead: return
@@ -56,12 +69,39 @@ func _state_changed(new: State, old: State) -> void:
 			_state_entered_teleport()
 		State.DEFENSIVE:
 			_state_entered_defensive()
+		State.ATTACK1:
+			_state_entered_attack1()
 
 func _state_entered_idle() -> void:
 	anim.play("idle")
-	await get_tree().create_timer(randf_range(5.0, 15.0)).timeout
-	_switch_state_if(State.IDLE, State.TELEPORT)
+	await get_tree().create_timer(randf_range(5.0 - (4.0 * boss_intensity), 10.0 - (7.0 * boss_intensity))).timeout
+	if randi_range(0, 1) == 0: # i should wrap this in is_multiplayer_authority() == true, but it won't matter
+		_switch_state_if(State.IDLE, State.TELEPORT)
+	else:
+		_switch_state_if(State.IDLE, State.ATTACK1)
 
+func _state_entered_attack1() -> void:
+	anim.play("attack1_begin")
+	await anim.animation_finished
+	attack_sfx.play()
+	_shake_local_player(10, 0.05)
+	_damage_players()
+	await get_tree().create_timer(0.5).timeout
+	_shake_local_player(10, 0.05)
+	anim.play("attack1_end")
+	await anim.animation_finished
+	_switch_state_if(State.ATTACK1, State.IDLE)
+
+func _shake_local_player(intensity: int, time: float) -> void:
+	if Global.local_player != null and (Global.local_player.global_position - global_position).length_squared() <= (200 * 200): Global.local_player.camera.screen_shake(intensity, time)
+
+func _damage_players() -> void:
+	if not is_multiplayer_authority(): return
+	for body: Node in hitbox.get_overlapping_bodies():
+		if body is Player:
+			var player: Player = body
+			player.damage.rpc(10 + int(20 * boss_intensity))
+	
 func _state_entered_teleport() -> void:
 	anim.play("idle")
 	teleport_sequence.play("teleport_sequence")
@@ -81,6 +121,8 @@ func _state_entered_defensive() -> void:
 	anim.play("defensive_begin")
 	await anim.animation_finished
 
+	shield_gen_sfx.play()
+	
 	if is_multiplayer_authority():
 		shield = int(float(MAX_HEALTH) / 2)
 		shield_activated = true
@@ -151,6 +193,7 @@ func _on_dead_state_change() -> void:
 func _on_health_change(new: int) -> void:
 	if new < health:
 		hit_flash.play("flash")
+		hurt_sfx.play()
 		
 	if not is_multiplayer_authority(): return
 	if dead: return
@@ -162,6 +205,10 @@ func _on_health_change(new: int) -> void:
 	if health <= float(MAX_HEALTH) / 2 and not shield_activated:
 		state = State.DEFENSIVE
 
+func _on_shield_change(new: int) -> void:
+	if new < shield:
+		hit_flash.play("shield")
+		shield_sfx.play()
 
 @rpc("authority", "call_remote", "reliable")
 func _died() -> void:
