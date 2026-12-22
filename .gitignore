@@ -33,3 +33,6 @@ Thumbs.db
 
 # Assets are from paid asset packs
 assets/
+
+# GodotHub
+.godothub/
